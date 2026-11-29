@@ -36,6 +36,11 @@ export const albums: Album[] = catalog.map((c) => {
   return a;
 });
 
+// The demo opens on Lowkey itself: a single (so its artist stays out of the library), first so it plays at load.
+const lowkey: Album = { id: "lowkey", kind: "Album", name: "Keep It Lowkey", by: "whynoctlx", single: true, cover: "/art/lowkey.svg", artistImage: "/art/lowkey.svg", genre: "Electronic", h: 0, h2: 0, art: 0, tracks: [] };
+lowkey.tracks = [{ name: "Lowkey", dur: 204, explicit: false, album: lowkey }];
+albums.unshift(lowkey);
+
 const byId = new Map(albums.map((a) => [a.id, a]));
 const pick = (...refs: string[]) => refs.map((r) => { const [id, i] = r.split(":"); return byId.get(id)!.tracks[+i]; });
 const list = (id: string, name: string, h: number, h2: number, art: number, tracks: Track[], by = "You", desc?: string): Album =>
@@ -49,11 +54,11 @@ const mix = (id: string, name: string, h: number, h2: number, art: number, refs:
 };
 
 export const playlists: Album[] = [
-  list("late-night", "Late Night Drive", 248, 318, 0, pick("redzed-junkie:2", "corpse-hot-demon:0", "scarlxrd:2", "pil-c:1", "chase-status:3", "redzed-noise:0")),
-  list("gym", "Gym", 10, 30, 2, pick("unaverage-gang:2", "scarlxrd:0", "chase-status:0", "bring-me-the-horizon:2", "pendulum:3", "redzed:1", "corpse-code-mistake:0")),
+  list("late-night", "[Night] Late Drive", 248, 318, 0, pick("redzed-junkie:2", "corpse-hot-demon:0", "scarlxrd:2", "pil-c:1", "chase-status:3", "redzed-noise:0")),
+  list("gym", "[Gym] Heavy", 10, 30, 2, pick("unaverage-gang:2", "scarlxrd:0", "chase-status:0", "bring-me-the-horizon:2", "pendulum:3", "redzed:1", "corpse-code-mistake:0")),
   list("sunday", "Sunday Slow", 36, 52, 1, pick("pil-c:2", "bring-me-the-horizon:4", "redzed:3", "luca-brassi10x:3", "post-malone:5", "separ:2")),
   list("summer", "Summer '25", 330, 40, 4, pick("chase-status:1", "pil-c:0", "redzed-junkie:0", "corpse-egirls:0", "rudimental:0", "dua-lipa:0")),
-  list("heavy", "Heavy Rotation", 0, 340, 2, pick("bring-me-the-horizon:0", "scarlxrd:1", "unaverage-gang:0", "corpse-code-mistake:0", "bring-me-the-horizon:3", "scarlxrd:3", "unaverage-gang:4")),
+  list("heavy", "[Metal] Rotation", 0, 340, 2, pick("bring-me-the-horizon:0", "scarlxrd:1", "unaverage-gang:0", "corpse-code-mistake:0", "bring-me-the-horizon:3", "scarlxrd:3", "unaverage-gang:4")),
   list("night-shift", "Night Shift", 270, 250, 3, pick("redzed-noise:1", "pil-c:3", "scarlxrd:4", "corpse-egirls:0", "unaverage-gang:1", "chase-status:4", "redzed-junkie:4")),
 ];
 

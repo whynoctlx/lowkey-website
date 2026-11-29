@@ -3,7 +3,7 @@
 /** The Privacy policy and Terms of use: [section, blocks]; a block is a paragraph, or a list when it's an array.
     Each fact lives in one document only: data and cookies in the policy, rules, risk and Spotify in the terms. */
 export type Doc = [string, (string | string[])[]][];
-export const UPDATED = "22 November 2026";
+export const UPDATED = "29 November 2026";
 export const privacyPolicy: Doc = [
   ["Who is responsible", [
     "Lowkey and this website are made and run by whynoctlx, an independent developer. For any question or request about this policy or your data, contact us through our [GitHub repository](https://github.com/whynoctlx/lowkey-build).",
@@ -12,22 +12,25 @@ export const privacyPolicy: Doc = [
     "The app collects nothing about you. It has no account of ours, no server of ours, no analytics, no telemetry, no crash reporting and no ads.",
     "It connects to two services only:",
     [
-      "Spotify, to sign you in, show your library and play music. Spotify handles that data under its own privacy policy.",
-      "GitHub, to check for and download updates. The check sends nothing about you or your listening.",
+      "Spotify, to sign you in, show your library and play music, to suggest songs when Autoplay continues your queue, and to resolve spotify.link short links you open. Lowkey also shows up as a device in Spotify Connect, so your other Spotify apps can see it. Spotify handles all of this under its own privacy policy.",
+      "GitHub, to check for and download updates and their release notes. The check sends nothing about you or your listening.",
     ],
-    "Lowkey never handles music itself. The audio is streamed and played by Soloist, Spotify's official player, which Lowkey downloads from Spotify and only tells what to play. Lowkey never receives, decrypts, records or stores any song or podcast; the only things it keeps on disk are your settings, a cache of names and cover art, and the sign-in below.",
-    "Your Spotify session and Soloist key are stored only on your computer, encrypted (ChaCha20-Poly1305) with a key tied to that machine. Your settings stay on your computer as well. Uninstalling Lowkey and deleting its app data removes all of it.",
+    "Lowkey never handles music itself. The audio is streamed and played by Soloist, Spotify's official player, which Lowkey downloads from Spotify and only tells what to play. Lowkey never receives, decrypts, records or stores any song or podcast; the only things it keeps on disk are your settings, your queue, your listening history, a cache of names and cover art, and the sign-in below.",
+    "Your Spotify session and Soloist key are stored only on your computer, encrypted (ChaCha20-Poly1305) with a key tied to that machine. Your settings, queue and listening history stay on your computer as well, unencrypted, and are never sent anywhere. You choose how long the history is kept, or turn it off, in Settings › Queue, and can clear it at any time. Uninstalling Lowkey and deleting its app data removes all of it.",
   ]],
   ["This website", [
     "The site runs no analytics, advertising or tracking. The app window on it is a demo on made-up data: it never signs in to Spotify and plays no music.",
     [
       "Download count. When you start a download we add one to a single running total. Nothing else is stored with it: no IP address, no browser details, nothing that identifies you.",
+      "Redirect count. A link copied in the app leads through this site to Spotify, and a Spotify link opened through this site (Open in Lowkey) leads to the app; each time either is opened we add one to a single running total. The link itself, the song and your IP address are never stored.",
+      "Open in Lowkey. A Spotify link opened through this site (lowkey.ctlx.app/?…) is used only to hand it to the app on your computer, and is never stored.",
       "One cookie, lk_dl. It is set when you start a download, holds only the value 1 and expires after a year. It exists so each browser is counted once, and is never used to recognise or follow you.",
-      "Preferences. Your theme, accent and motion choices are kept in your browser's local storage so they persist between visits. They are never sent to us.",
+      "Preferences. Your theme, accent and motion choices, and anything you change in the demo (its queue, history, folders, shortcuts or ignored artists, all made-up), are kept in your browser's local storage so they persist between visits. They are never sent to us.",
+      "Version and changelogs. To show the latest version and its release notes, your browser fetches them straight from GitHub, which sees your IP address like any request.",
     ],
   ]],
   ["Service providers", [
-    "Like any website, the services that deliver this one may see your IP address and keep ordinary server logs under their own policies: our hosting provider, our database provider (which holds only the download total), GitHub (which serves the installers) and the hosts of the cover images shown in the demo.",
+    "Like any website, the services that deliver this one may see your IP address and keep ordinary server logs under their own policies: our hosting provider, our database provider (which holds only the download and redirect totals), GitHub (which serves the installers, versions and release notes) and the hosts of the cover images shown in the demo.",
   ]],
   ["Your choices and rights", [
     "Because we hold no personal data about you, there is nothing for us to access, correct or delete. You can remove the cookie and stored preferences at any time by clearing this site's data in your browser. If you are in the EU or UK, you also have the right to complain to your data protection authority.",

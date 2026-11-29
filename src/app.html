@@ -6,9 +6,16 @@
     <link rel="apple-touch-icon" href="%sveltekit.assets%/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Lowkey is a native, lightweight desktop player for Spotify Premium on macOS and Windows. Same account, same library, same playback, a calmer window. Free, forever." />
-    <meta name="theme-color" content="#f4f4f5" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0b0b0c" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a0a0c" media="(prefers-color-scheme: dark)" />
     <script>
+      // /demo?embed is the window the site's previews show and drive: it keeps nothing. Bare /demo isn't a page any more.
+      if (/^\/demo\/?$/.test(location.pathname) && !new URLSearchParams(location.search).has("embed")) location.replace("/");
+      if (new URLSearchParams(location.search).has("embed")) {
+        document.documentElement.classList.add("embed");
+        const m = new Map();
+        Object.defineProperty(window, "localStorage", { value: { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k), clear: () => m.clear() } });
+      }
       // Dark tokens hang on html.dark (Settings › Appearance keeps it in step), set before the first paint.
       try {
         const t = localStorage.getItem("theme");
@@ -19,6 +26,9 @@
       // The visitor's platform (the download buttons lead with it, App's shortcuts follow it); set before paint so it
       // never flips. ?windows or ?mac shows the site as on that platform.
       const q = new URLSearchParams(location.search);
+      if (q.has("privacy") || q.has("tos") || q.has("terms") || q.has("changelog")) {
+        document.documentElement.classList.add("subpage-init");
+      }
       const os = q.has("windows") ? "win" : q.has("mac") ? "mac" : /Windows/.test(navigator.userAgent) ? "win" : /Mac/.test(navigator.userAgent) ? "mac" : "";
       if (os) document.documentElement.dataset.os = os;
     </script>

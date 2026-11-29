@@ -1,265 +1,239 @@
 ---
 name: Lowkey
-description: Spotify, quieter. A record-sleeve site for a native, lightweight Spotify desktop player.
+description: Spotify, quieter. The site in the app's own native Mac look, presenting a native, lightweight Spotify desktop player.
 colors:
-  board: "#e4e6e4"
-  ink: "#181b1f"
-  ink-2: "#3f454c"
-  ink-3: "#575d64"
-  rule: "rgb(24 27 31 / 0.14)"
-  rule-strong: "rgb(24 27 31 / 0.35)"
-  tint-deep: "#36506d"
-  sea-deep: "#34383d"
-  on-sea: "#d0d6dc"
-  demo-main: "#fbfbfa"
-  demo-fg: "#1d1f22"
-  demo-fg-2: "#5a5f66"
-  demo-accent: "#3f638d"
+  bg: "#f4f4f5"
+  panel: "#ffffff"
+  fg: "#111113"
+  fg-2: "#52525b"
+  fg-3: "#6b6b73"
+  border: "#e7e7ea"
+  border-strong: "#d4d4d8"
+  accent: "#9b5de5"
+  on-accent: "#ffffff"
 typography:
   display:
-    fontFamily: "Jost Variable, Jost, system-ui, sans-serif"
-    fontSize: "clamp(3.4rem, 8.4vw, 6rem)"
-    fontWeight: 300
-    lineHeight: 0.98
-    letterSpacing: "-0.035em"
-  headline:
-    fontFamily: "Jost Variable, Jost, system-ui, sans-serif"
-    fontSize: "clamp(2.2rem, 4.6vw, 3.6rem)"
-    fontWeight: 300
-    lineHeight: 1.05
-    letterSpacing: "-0.03em"
-  pull:
-    fontFamily: "Jost Variable, Jost, system-ui, sans-serif"
-    fontSize: "clamp(2rem, 5.2vw, 4.4rem)"
-    fontWeight: 300
+    fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro, system-ui, sans-serif"
+    fontSize: "clamp(44px, 6.2vw, 80px)"
+    fontWeight: 700
     lineHeight: 1.04
-    letterSpacing: "-0.035em"
-  title:
-    fontFamily: "Jost Variable, Jost, system-ui, sans-serif"
-    fontSize: "clamp(19px, 1.7vw, 23px)"
-    fontWeight: 400
-    letterSpacing: "-0.01em"
+    letterSpacing: "-0.03em"
+  headline:
+    fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro, system-ui, sans-serif"
+    fontSize: "clamp(30px, 3vw, 44px)"
+    fontWeight: 700
+    lineHeight: 1.08
+    letterSpacing: "-0.022em"
+  figure:
+    fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro, system-ui, sans-serif"
+    fontSize: "clamp(20px, 1.8vw, 26px)"
+    fontWeight: 700
+    letterSpacing: "-0.02em"
+    fontFeature: "tnum"
   lead:
-    fontFamily: "Jost Variable, Jost, system-ui, sans-serif"
-    fontSize: "clamp(17px, 1.35vw, 19px)"
+    fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro, system-ui, sans-serif"
+    fontSize: "clamp(17px, 1.4vw, 21px)"
     fontWeight: 400
-    lineHeight: 1.55
+    lineHeight: 1.42
+    letterSpacing: "-0.01em"
   body:
-    fontFamily: "Jost Variable, Jost, system-ui, sans-serif"
-    fontSize: "16px"
+    fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro, system-ui, sans-serif"
+    fontSize: "17px"
     fontWeight: 400
-    lineHeight: 1.55
+    lineHeight: 1.47
+    letterSpacing: "-0.008em"
   label:
-    fontFamily: "Jost Variable, Jost, system-ui, sans-serif"
-    fontSize: "12px"
+    fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro, system-ui, sans-serif"
+    fontSize: "13px"
     fontWeight: 500
-    letterSpacing: "0.18em"
   button:
-    fontFamily: "Jost Variable, Jost, system-ui, sans-serif"
-    fontSize: "13px"
+    fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro, system-ui, sans-serif"
+    fontSize: "15px"
     fontWeight: 500
-    letterSpacing: "0.14em"
+    letterSpacing: "-0.01em"
   mark:
-    fontFamily: "Jost Variable, Jost, system-ui, sans-serif"
-    fontSize: "13px"
-    fontWeight: 500
-    letterSpacing: "0.42em"
-  demo-ui:
-    fontFamily: "-apple-system, BlinkMacSystemFont, Segoe UI Variable Text, Segoe UI, system-ui, sans-serif"
-    fontSize: "13px"
-    lineHeight: 1.35
+    fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro, system-ui, sans-serif"
+    fontSize: "15px"
+    fontWeight: 600
+    letterSpacing: "-0.01em"
 rounded:
-  none: "0"
-  cover: "4px"
-  control: "6px"
-  window: "12px"
+  sm: "6px"
+  md: "10px"
+  lg: "12px"
+  full: "999px"
 spacing:
+  sp-1: "4px"
+  sp-2: "8px"
+  sp-3: "12px"
+  sp-4: "16px"
+  sp-5: "24px"
+  sp-6: "32px"
+  sp-7: "48px"
   gutter: "clamp(16px, 3.2vw, 48px)"
-  section: "clamp(96px, 12vw, 168px)"
-  block: "48px"
-  row: "26px"
-  cell: "15px"
-  button-gap: "12px"
+  column: "min(30vw, 400px)"
+  bar: "52px"
 components:
-  button-solid:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.board}"
+  button-raised:
+    background: "{colors.accent} gradient (--raised)"
+    textColor: "{colors.on-accent}"
     typography: "{typography.button}"
-    rounded: "{rounded.none}"
-    padding: "0 26px"
-    height: "50px"
-  button-solid-hover:
-    backgroundColor: "{colors.tint-deep}"
-    textColor: "{colors.board}"
-  button-line:
-    textColor: "{colors.ink}"
+    rounded: "{rounded.md}"
+    padding: "0 24px"
+    height: "40px"
+  button-neutral:
+    background: "glass (--raised-n)"
+    textColor: "{colors.fg}"
     typography: "{typography.button}"
-    rounded: "{rounded.none}"
-    padding: "0 26px"
-    height: "50px"
-  button-solid-sm:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.board}"
-    rounded: "{rounded.none}"
-    padding: "0 18px"
-    height: "36px"
-  nav-link:
-    textColor: "{colors.ink-2}"
-    typography: "{typography.label}"
-  nav-link-hover:
-    textColor: "{colors.ink}"
-  legal-footer:
-    backgroundColor: "{colors.sea-deep}"
-    textColor: "{colors.on-sea}"
-    padding: "40px 48px 56px"
-  demo-window:
-    backgroundColor: "{colors.demo-main}"
-    textColor: "{colors.demo-fg}"
-    typography: "{typography.demo-ui}"
-    rounded: "{rounded.window}"
+    rounded: "{rounded.md}"
+    padding: "0 24px"
+    height: "40px"
+  button-small:
+    background: "{colors.accent} gradient (--raised)"
+    textColor: "{colors.on-accent}"
+    rounded: "{rounded.sm}"
+    padding: "0 12px"
+    height: "28px"
+  back-to-top:
+    background: "glass (--raised-n)"
+    textColor: "{colors.fg-2}"
+    rounded: "{rounded.full}"
+    size: "36px"
+  grouped-list:
+    backgroundColor: "{colors.panel}"
+    rounded: "{rounded.md}"
+  footer:
+    backgroundColor: "{colors.panel}"
+    textColor: "{colors.fg-3}"
 ---
 
 # Design System: Lowkey
 
 ## Overview
 
-**Creative North Star: "The Quiet Sleeve"**
+**Creative North Star: "The App, Opened Up"**
 
-The site is a record sleeve in the ECM tradition: a vast, muted photographic field, tiny precise label type, and silence as the luxury. The "photograph" is not a raster but a live WebGL sea horizon in mist, re-tinted by whichever cover is playing in the demo and stirred by a pale sun that follows the cursor. Everything else is the back of the sleeve: cool matte board, graphite ink, hairline rules, and widely tracked small caps.
+The site wears the app's own native Mac look: the system font (SF Pro), the app's neutrals and purple accent, glass bars, raised buttons and grouped lists like System Settings. Site and live demo window read as one product, not a sleeve around it.
 
-Density is low and the page is long. One light display face carries the voice; colour is almost absent, so the single live tint, taken from the cover that plays, reads as an event. The one place the system speaks another language is the live app window, which is deliberately native (system font, rounded window, macOS lights, vibrancy) because it is a specimen of the product, not part of the sleeve.
+The page is a presentation, one chapter per screen. The sun-and-sea horizon from the Lowkey icon opens and closes it (hero and close). Between them the live demo window sits on a fixed stage right of the copy and plays one act per chapter; the camera glides in on what the chapter is about.
+
+Light and dark are both first-class: every token flips under `prefers-color-scheme: dark`.
 
 **Key Characteristics:**
-- Cool matte-board grey ground with graphite ink; never cream, never pure black or white.
-- One hue-bound tint (`--h`) that follows the playing cover across sky, accents, selection and focus.
-- Jost set light (300) for display, tracked uppercase small caps for every label.
-- Square corners, 1px hairline rules, no cards, no UI glow on the sleeve.
-- A live, generated sea-and-mist horizon as the only imagery, opening and closing the page.
+- SF Pro via the system stack only; no web fonts.
+- Tokens copied from the app (src/lib/app/app.css): same neutrals, accent, glass, raised edges.
+- 4px spacing scale (`--sp-1`..`--sp-7`), radii 6 / 10 / 12.
+- Glass toolbar and chapter rail, raised accent primary, neutral raised secondary.
+- Grouped lists on a panel with inset hairlines.
+- Two curves: `--e` (app ease-out) for arrivals and UI, `--glide` for the stage and camera.
 
 ## Colors
 
-A near-achromatic graphite-on-board palette with one muted, live tint.
-
-### Primary
-- **Cover Tint, Deep** (tint-deep): The only accent. Hover fill of the solid button, hover colour of track numbers, the Lowkey column header and its 7% wash in the comparison table, the pull quote, focus ring and text selection (28% mix). Its hue is `--h`, set at runtime from the album playing in the demo; the frontmatter value is the default hue (212). Dark mode lifts it to a pale tint (see sidecar).
+### Accent
+- **Accent** (`--accent`): #9b5de5, dark #b48af0. Primary button fill (as the `--raised` gradient), the bar's Download, the current rail tick, Lowkey's size figure and bar, step numerals (on a 14% wash), the live caption dot, the note link. `--on-accent` is #fff, dark #141416.
 
 ### Neutral
-- **Matte Board** (board): Page ground for the whole sleeve and the solid button's text. Matches the browser theme-color.
-- **Graphite Ink** (ink): Headlines, active text, solid button fill, the strong top rule of spec lists and the table header underline.
-- **Graphite 2** (ink-2): Lead paragraphs, body copy, navigation links, captions.
-- **Graphite 3** (ink-3): Quietest legible text: track numbers, table rows for the non-Lowkey columns, spec list values, fine print.
-- **Hairline** (rule): Every row divider in tracklist, table and spec lists.
-- **Hairline Strong** (rule-strong): Underline colour for inline text links.
-- **Graphite Sea** (sea-deep): The footer ground and the colour the closing sky fades into. Hue-bound at 8% saturation, so it reads as graphite, not as a blue.
-- **Sea Foam** (on-sea): Text on the graphite sea.
+- **bg** #f4f4f5 / #0b0b0c: page ground.
+- **panel** #fff / #141416: grouped lists, footer; base of `--glass`.
+- **fg** #111113 / #ededef: headings, primary text.
+- **fg-2** #52525b / #a1a1aa: body copy, nav links, list notes.
+- **fg-3** #6b6b73 / #82828c: fine print, captions, idle hover ticks.
+- **border** #e7e7ea / #232327 and **border-strong** #d4d4d8 / #323238: hairlines (0.5px), idle rail ticks, list outline.
+- **glass**: panel at 72% (dark 66%) with `blur(24px) saturate(1.6)`.
 
-### Demo window (scoped)
-- **Window, Text, Text 2, Accent** (demo-main, demo-fg, demo-fg-2, demo-accent): Private tokens of the live app window, defined on the window itself. Accent is hue-bound like the tint but more saturated (38%), as a real app accent would be. Never use these outside the window.
+### The Horizon's own palette
+The Sky component keeps the icon's colours: sky #f8f8fa to #e6e7f2, sea #dcdeec to #eeeff3, indigo sun #8a93e6 to #434a9c, bands rgb(94 106 210). Night: sky #0e1016 to #23263b, sea #141624 to #0c0d12, pale sun #f6f6fa to #a2a8dc, bands rgb(222 225 255). These live only in the horizon.
 
 ### Named Rules
-**The One Tint Rule.** The only chromatic colour on the sleeve is the hue taken from the cover that plays. No second accent, no fixed brand colour.
+**One Accent Rule.** Purple is the only accent and marks action or Lowkey itself. Never a second hue in the site layer.
 
-**The Graphite Ground Rule.** Surfaces are board or graphite sea. Hue-bound neutrals stay at or below 8% saturation so they never read as tinted panels.
+**Same Tokens Rule.** A site colour comes from the app's token set. If the app changes a token, the site follows.
 
 ## Typography
 
-**Display Font:** Jost Variable (with Jost, system-ui)
-**Body Font:** Jost Variable
-**Demo Font:** the platform system UI font, inside the app window only
-
-**Character:** One geometric sans in two registers: very light and tightly tracked at large sizes, widely tracked uppercase at tiny sizes. The contrast between the two is the sleeve's whole typographic voice.
+**Font:** `-apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro", system-ui, "Helvetica Neue", sans-serif`. Elsewhere than Apple platforms it falls back to the system UI font.
 
 ### Hierarchy
-- **Display** (300, clamp(3.4rem, 8.4vw, 6rem), 0.98): The title line, used twice: hero and close.
-- **Headline** (300, clamp(2.2rem, 4.6vw, 3.6rem), 1.05): Section titles, balanced wrap.
-- **Pull** (300, clamp(2rem, 5.2vw, 4.4rem), 1.04): One pull quote in the liner notes, in the tint.
-- **Title** (400, clamp(19px, 1.7vw, 23px)): Tracklist item titles.
-- **Lead** (400, clamp(17px, 1.35vw, 19px), 1.55): Hero and closing paragraph, max 62ch (44ch in the close).
-- **Body** (400, 16px, 1.55): Default; liner notes run 17px/1.7 in two columns, fine print 14px/1.6.
-- **Label** (500, 12px, 0.18em, uppercase): Table headers, spec-list headings; nav links are the same at 450/0.16em; the catalogue line 450/11px/0.2em.
-- **Button** (500, 13px, 0.14em, uppercase): Download buttons (12px in the small header button).
-- **Mark** (500, 13px, 0.42em, uppercase): The LOWKEY wordmark, 0.32em on narrow screens.
+- **Display** (700, clamp(44px, 6.2vw, 80px), 1.04, -0.03em): hero title only.
+- **Headline** (700, clamp(30px, 3vw, 44px), 1.08, -0.022em): one per chapter; 28px at 860px and below.
+- **Lead** (400, clamp(17px, 1.4vw, 21px), 1.42): hero paragraph, max 42ch.
+- **Body** (400, 17px, 1.47, -0.008em): chapter paragraph in fg-2, max 40ch; 16px narrow.
+- **Figure** (700, clamp(20px, 1.8vw, 26px), tabular): size values.
+- **List text**: step names 15px/600, fact terms 13px/600, notes 13px fg-2.
+- **Label** (500, 13px): nav links, rail chapter name, footer links, the demo note.
+- **Fine** (12px fg-3): platform line, captions, disclaimer.
+- **Mark** (600, 15px): the "Lowkey" wordmark, sentence case.
 
 ### Named Rules
-**The Two Registers Rule.** Type is either large and light (300, negative tracking) or small and tracked (11-13px, 0.14em and wider, uppercase). Mid-weight mid-size text is reserved for reading copy.
-
-**The Native Specimen Rule.** The app window uses the system font and its own scale (13px UI, bold 700-800 headings). Jost never enters the window, and system type never leaves it.
+**Sentence Case Rule.** No tracked uppercase labels. Everything reads like macOS UI: sentence case, slight negative tracking on large sizes.
 
 ## Layout
 
-A single long column on a shared gutter (clamp(16px, 3.2vw, 48px)). The hero is full-bleed: the sky is sticky behind the label row, title block and demo, and the title block fills the viewport minus the label row and the first ~16svh of the window. Back-of-sleeve sections sit in a 1200px centred measure with section tops at clamp(96px, 12vw, 168px) and inner blocks at 48-56px below the heading.
+A 52px glass toolbar (48px narrow) spans the top, transparent while the hero is on screen. Each chapter is a full screen (100svh, min 520px) with 88px top and 64px bottom padding; copy sits in a left column of min(30vw, 400px). The stage holds the window right of that column. In the hero the window rises out of the sea; in the close it sinks below the fold.
 
-Structures are typographic, not boxed: the tracklist is a three-column grid (64px number, 5fr title, 7fr text) on hairlines; liner notes are CSS columns (2 at 300px min, 56px gap, 900px max); requirements are two equal columns (64px gap) of definition lists; the comparison is a full-width table scrolling horizontally under 760px.
+Rhythm inside a column: 16px headline to body (24px for the hero lead), 32px to a list or button row, 8-12px between buttons and to fine print.
 
-Responsive: at 860px the nav hides, the tracklist collapses to number plus stacked title/text, and requirements go to one column. At 560px download buttons stack full-width. The demo window reflows by container query at 700px (sidebar and progress bar drop).
+On desktop (min-width 861px, min-height 680px, fine pointer) one wheel gesture, arrow or space moves one chapter. Elsewhere the page scrolls natively with snap per chapter.
 
-**The Hairline Grid Rule.** Rows are separated by 1px rules, never by boxes or backgrounds. A list's top edge is a hairline (or a full-ink rule for spec lists and table headers).
+At 860px and below the window moves to the top (40svh) and copy runs beneath; nav links and the rail hide. At 560px and below buttons go full width.
 
 ## Elevation & Depth
 
-The sleeve is flat. Depth comes from the photograph: the sticky WebGL sky sits behind the hero, the board slides over it with a 160px board-coloured fade, and the closing section re-renders the live sky in fill mode, faded in from the board (top 22%) and out into graphite sea (bottom 18%).
-
-The only shadow belongs to the live app window, which is lifted out of the sea like a real desktop window. Shadow values live in the sidecar.
-
-**The Flat Sleeve Rule.** No shadow, glow or blur on sleeve UI. Depth on the sleeve is the sky and its fades; lift is the app window's alone.
-
-## Shapes
-
-Square everywhere on the sleeve: buttons, table, lists, footer (0). Borders are 1px hairlines or 1px inset outlines. The demo window has its own native form language: 12px window corners, 6px control and row radii, 4px covers, round play buttons and traffic lights.
-
-Covers are drawn, not photographed: five CSS gradient compositions (a horizon, a pale disc, a vertical shore, a diagonal split, a rising glow) in two hues per album, echoing the sky.
+- **Window** (`--window`): 0.5px edge ring, short contact shadow, 28px/64px soft drop. The demo window only.
+- **Raised** (`--raised-edge`, `--raised-n-edge`): top highlight, 0.5px edge, 1px and 4/10px drops, as in the app's buttons.
+- **Glass**: toolbar (when scrolled) and rail, with a 0.5px border-strong ring.
+- **Grouped list**: 0.5px border-strong ring plus a 1px faint drop.
 
 ## Components
 
 ### Buttons
-Quiet, rectangular, tracked caps.
-- **Shape:** square (0), 50px tall, 26px side padding, 10px icon gap; 36px/18px in the header.
-- **Solid:** ink fill, board text. Hover shifts the fill to the cover tint (0.25s).
-- **Line:** transparent with a 1px inset outline at 55% ink; hover sharpens it to full ink and adds a 6% ink wash.
-- **Icon:** 17px stroked download arrow (1.8 stroke, round caps), only on the primary macOS button.
-- **Pairing:** always macOS solid then Windows line, 12px gap, wrapping, stacking under 560px.
+- **Primary:** 40px tall, radius 10, 24px side padding, 15px/500, 16px stroked download glyph. `--raised` accent gradient, `--raised-edge`. Hover brightens (filter), press scales 0.98.
+- **Secondary:** same shape on `--raised-n` (glass) with `--raised-n-edge`, fg text.
+- **Small (toolbar):** 28px, radius 6, 12px padding, raised accent.
+- **Focus:** 2px accent outline, 2-3px offset, on everything focusable.
 
-### Navigation
-The label row: 72px tall, wordmark left, four section links right (12px tracked caps, ink-2 to ink on hover), small solid Download at the far right. Links hide under 860px; wordmark and Download stay.
+### Toolbar
+Wordmark left (returns to chapter one), "Live demo" link and small Download right. Glass with a hairline once past the hero.
 
-### Tracklist
-Numbered feature list in the form of a sleeve's track listing: two-digit tabular numbers in ink-3, title, description on a hairline row (26px vertical). Hover indents the row 12px with a long ease-out (0.5s, cubic-bezier(0.16, 1, 0.3, 1)) and turns the number to the tint.
+### Chapter Rail
+Glass capsule, fixed bottom-left, 36px tall. One tick per chapter: 3px wide, radius 2, 8px idle (border-strong), 12px on hover (fg-3), 18px current (accent). Then chapter number (fg-3, tabular) and name (13px/500). Hidden on the hero and close.
 
-### Comparison table
-Full-width, hairline rows, tracked-caps header over a full-ink rule. Row labels and other columns in ink-3; the Lowkey column in ink on a 7% tint wash, header in the tint. Wrapped in a focusable horizontal scroller.
+### Back to Top
+36px round, neutral raised, 15px arrow; rises 8px and fades in after the hero.
 
-### Spec lists
-Definition lists in two columns: term left, value right-aligned in ink-3, hairline rows, full-ink top rule, under a tracked-caps heading.
+### Grouped Lists (sizes, facts, steps)
+A panel with radius 10, 0.5px outline, rows split by inset hairlines (the first column isn't crossed, like System Settings). Sizes draw a 4px rounded bar per row; Lowkey's in accent. Steps put the numeral in a 24px accent-washed circle.
 
-### Inline links
-Underlined at 1px with 4px offset in rule-strong; hover takes the text colour.
+### Footer
+Panel band with a hairline on top: 13px/500 links in fg-2, then 12px/1.5 disclaimer in fg-3.
 
-### Legal footer
-Graphite sea ground, sea-foam text at 12px/1.65, 96ch measure, the name in tracked caps.
+### Horizon (Sky)
+The icon made real behind the hero and close: sky gradient, a sun clipped at the horizon and cut by haze stripes, a halo, reflection bands narrowing toward the viewer. Its colours are its own. Animations stop under reduced motion.
 
-### Sky (signature)
-The sleeve's photograph: a WebGL horizon at 30% height, sea streaks below, a mist band above, a cursor-led pale sun, and film grain. Two hues blend toward the playing cover's (h, h2) at a slow 3.5% per frame. The upper sky stays near-grey in both modes (h2 at 8% light, 12% dark). Renders at half resolution, pauses offscreen, freezes time under reduced motion, and falls back to an equivalent CSS gradient. Sticky in the hero; `fill` inside a section.
+### Live Demo Window
+The real app at `/demo?embed` in an inert iframe (no focus, no pointer), driven from the page. Radius 12, `--window` shadow. A highlight ring (radius 10, accent) marks what's pressed; a caption under the window says what's happening, with a pulsing accent dot.
 
-### Live app window (signature)
-A working miniature of the product, in its own native skin: title bar with traffic lights, vibrancy sidebar (40px blur over the sky), home grid, album pages, player bar. Resizable from either edge (symmetric drag, arrow keys in 40px steps); tiles hold their columns while dragging and glide into place 160ms after you stop (620ms ease-out).
+## Motion
 
-### Glide
-Shared long-text behaviour: text that overflows never ends in an ellipsis; it fades at the edge (18px mask) and travels back and forth on hover (or always, for the now-playing title). Reduced motion wraps it instead.
+- **Arrivals** (`--e`, cubic-bezier(0.22, 1, 0.36, 1)): chapter copy fades in, rises 12px and unblurs from 4px (opacity and blur 0.9s, translate 1.1s), staggered 90ms after 100ms.
+- **Stage and camera** (`--glide`, cubic-bezier(0.45, 0, 0.2, 1)): stage 1.4s, camera zoom 1.2s, the highlight ring 0.6s (instant while it follows a drag).
+- **Pointer** in the demo: a Mac arrow glides to each target (`--snap`, cubic-bezier(0.32, 0.72, 0, 1), 0.7s), dips on the click and sends an accent ripple (0.6s); the pressed control scales 0.95 over 480ms. The camera follows on `--snap` over 0.85s. Act pauses run at 0.7× (`PACE`).
+- **Status** under the window: an accent "Playing" pill with a live equaliser while an act plays; a neutral raised "Replay" (or "Play" after a jump) once it has ended.
+- **Captions:** the new one rises 4px and fades in (450ms, 120ms delay); the old one fades out in 160ms.
+- Reduced motion removes the reveal, bars, stage glide, camera and paging animation.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** let the playing cover's hue drive every accent through `--h`; set colour once, never per component.
-- **Do** separate content with 1px hairlines in rule; use full ink only for a list's top rule or a table header underline.
-- **Do** set display and headline text in Jost 300 with negative tracking, and every label in 11-13px tracked uppercase.
-- **Do** keep every sleeve edge square (0).
-- **Do** fade any new full-bleed sky section in from board and out into graphite sea.
-- **Do** honour reduced motion: freeze the sky, drop the scroll recede, wrap glide text.
+- **Do** take colours, radii, glass and shadows from the app's tokens.
+- **Do** set type in the system stack, bold and tight for headings, 17px/1.47 for body.
+- **Do** space on the 4px scale.
+- **Do** group related rows in a panel with inset hairlines.
+- **Do** give every new token a dark counterpart.
+- **Do** keep one chapter per screen, copy left, window on the stage.
 
 ### Don't:
-- **Don't** introduce a second accent colour or a fixed brand blue; the tint is borrowed, not owned.
-- **Don't** use cream or warm paper for the ground; the board is cool grey.
-- **Don't** put cards, panels, rounded corners, shadows or UI glow on the sleeve. The sky's sun and the app window's native radii and shadow are the world's own materials, not licences for sleeve UI.
-- **Don't** truncate text with an ellipsis anywhere; use glide.
-- **Don't** bring system type or the window's tokens onto the sleeve, or Jost into the window.
-- **Don't** add raster imagery; covers are CSS gradients and the photograph is the live sky.
+- **Don't** load a web font.
+- **Don't** add a second accent or sample colours from covers.
+- **Don't** use tracked uppercase labels or kickers above headlines.
+- **Don't** let the demo window take focus or pointer input; it's a performance.
+- **Don't** give anything but the demo window the `--window` shadow.

@@ -1,4 +1,7 @@
-/** The app's `remember` (src/lib/settings.ts) without the mirror to Rust: the demo keeps conveniences in localStorage only. */
+/** Web shim for Lowkey's settings storage: reads & writes localStorage (in-memory under /demo?embed). */
+/** Settings › Themes: each card's html class for its light mode (`light-pal`) and its dark one (`dark-pal`), by index. */
+export const LIGHT_PALS = ["", "paper", "snow", "latte", "mint", "mauve"];
+export const DARK_PALS = ["", "black", "pine", "mocha", "frappe", "macchiato"];
 export function remember(k: string, v: string | null) {
   try {
     if (v == null) localStorage.removeItem(k);

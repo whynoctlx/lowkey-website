@@ -1,10 +1,11 @@
 // The demo's data in the app's own shapes (Library, Home, Playlist, Search), from music.ts. Every cover is drawn here as
 // an SVG, like the sleeves Cover.svelte drew.
 import { albums, mixes, playlists, type Album, type Track as DemoTrack } from "../music";
-import type { Lib, LibItem, Row } from "./Library.svelte";
-import type { Track, Info } from "./Playlist.svelte";
-import type { HomeFeed } from "./Home.svelte";
-import type { Results } from "./Search.svelte";
+import type { Lib, LibItem, Row } from "./views/Library.svelte";
+import type { Track, Info } from "./views/Playlist.svelte";
+import type { HomeFeed } from "./views/Home.svelte";
+import type { Results } from "./views/Search.svelte";
+import type { HistoryRow } from "./utils/queue";
 
 const svg = (body: string) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">${body}</svg>`)}`;
 const hsl = (h: number, s: number, l: number) => `hsl(${h} ${s}% ${l}%)`;
@@ -51,7 +52,30 @@ const names = [...new Set(albums.map((a) => a.by))];
 const artistOf = (n: string) => albums.find((x) => x.by === n)!;
 const artistArt = new Map(names.map((n) => [n, artistOf(n).artistImage]));
 
-const item = (a: Album): LibItem => ({ uri: uriOf(a), name: a.name, image: coverOf(a), sub: a.desc ?? allBy(a).join(", "), count: a.tracks.length, editable: a.by === "You", own: a.by === "You" });
+const FOLDERS = [
+  { id: "folder-rotation", name: "Rotation", leaf: "Rotation" },
+  { id: "folder-vibes", name: "Late Night", leaf: "Late Night" },
+];
+const PLAYLIST_FOLDER: Record<string, { id: string; name: string }> = {
+  "spotify:playlist:gym": { id: "folder-rotation", name: "Rotation" },
+  "spotify:playlist:heavy": { id: "folder-rotation", name: "Rotation" },
+  "spotify:playlist:night-shift": { id: "folder-vibes", name: "Late Night" },
+};
+
+const item = (a: Album): LibItem => {
+  const uri = uriOf(a);
+  const folder = PLAYLIST_FOLDER[uri];
+  return {
+    uri,
+    name: a.name,
+    image: coverOf(a),
+    sub: a.desc ?? allBy(a).join(", "),
+    count: a.tracks.length,
+    editable: a.by === "You",
+    own: a.by === "You",
+    ...(folder ? { folder } : {}),
+  };
+};
 const artistItem = (n: string): LibItem => ({ uri: artistUri(n), name: n, image: artistArt.get(n) });
 
 const likedTracks = [...tracks.values()].filter((_, i) => i % 3 === 0).map((t, i) => ({ ...t, added_at: Date.now() - i * 86400e3 * 2 }));
@@ -69,6 +93,7 @@ export const lib: Lib = {
   albums: ["redzed-junkie", "pil-c", "chase-status", "scarlxrd", "bring-me-the-horizon"].map((id) => item(al(id))),
   // The newest follows first (the "Recently added" order).
   artists: names.filter((n) => !UNFOLLOWED.includes(n) && albums.some((a) => a.by === n && !a.single)).sort((a, b) => +NEW.includes(b) - +NEW.includes(a)).map(artistItem),
+  folders: FOLDERS.map((f) => ({ ...f })),
 };
 
 type Card = LibItem & { kind: "playlists" | "albums" | "artists" };
@@ -132,9 +157,9 @@ export function queueOf(uri: string): Track[] {
 }
 
 /** Real Spotify links the demo pretends to open (the tour's Try it), to the demo album they stand for. */
-const LINKED: Record<string, string> = { "spotify:album:4eLPsYPBmXABThSJ821sqY": "DAMN." };
+const LINKED: Record<string, string> = { "spotify:album:4eLPsYPBmXABThSJ821sqY": "DAMN.", "spotify:album:3Gq2Y1PZ9bVvTuAaMt2Bw1": "23" };
 export function linkRow(uri: string): Row | null {
-  const a = albums.find((x) => x.kind === "Album" && x.name === LINKED[uri]);
+  const a = albums.find((x) => x.kind === "Album" && (x.name === LINKED[uri]));
   return a ? { ...item(a), kind: "albums", line: `Album · ${a.year}` } : null;
 }
 
@@ -147,3 +172,7 @@ export function search(q: string): Results {
     playlists: [...playlists, ...mixes].filter((p) => m(p.name)).map(item),
   };
 }
+
+/** `played` as History rows (`queue.svelte.ts`). */
+export const history = (): HistoryRow[] =>
+  played.map((t, i) => ({ id: i + 1, track_uri: t.uri, played_at: t.added_at as number, via: "queue", source_uri: t.album_uri ?? null, source_name: t.album ?? null, track: t }));
