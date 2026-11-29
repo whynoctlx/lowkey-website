@@ -5,6 +5,7 @@
   import { DOWNLOAD, getLatest, REPO } from "#lib/site.ts";
   import HeroPreview from "#lib/deck/HeroPreview.svelte";
   import FeatureCarousel from "#lib/deck/FeatureCarousel.svelte";
+  import BenchmarkSlide from "#lib/deck/BenchmarkSlide.svelte";
   import LegalPage from "#lib/deck/LegalPage.svelte";
   import ChangelogPage from "#lib/deck/ChangelogPage.svelte";
   import HandoffPage from "#lib/deck/HandoffPage.svelte";
@@ -25,6 +26,7 @@
   let subpage = $state<Subpage>(null);
   let dark = $state(false);
   let previewExpanded = $state(false);
+  let methodOpen = $state(false);
   let showTop = $state(false);
   let releaseVersion = $state<string | null>(null);
 
@@ -106,7 +108,7 @@
     let locked = false;
     let quiet = 0;
     const onWheel = (e: WheelEvent) => {
-      if (subpage || previewExpanded || e.ctrlKey || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+      if (subpage || previewExpanded || methodOpen || e.ctrlKey || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
       e.preventDefault();
       clearTimeout(quiet);
       quiet = window.setTimeout(() => (locked = false), 160);
@@ -145,7 +147,7 @@
   <title>Lowkey · Spotify, quieter.</title>
   <meta
     name="description"
-    content="Lowkey is a small, fast, quiet native desktop player for Spotify Premium on macOS. 8.6 MB, built in Rust and Tauri 2."
+    content="Lowkey is a small, fast, quiet native desktop player for Spotify Premium on macOS. 10.2 MB, built in Rust and Tauri 2."
   />
 </svelte:head>
 
@@ -211,7 +213,7 @@
       <div class="spec-strip" aria-label="App details">
         <span>Apple Silicon</span>
         <i aria-hidden="true"></i>
-        <span>8.6 MB</span>
+        <span>10.2 MB</span>
         <i aria-hidden="true"></i>
         <span>Rust &amp; Tauri</span>
       </div>
@@ -225,8 +227,12 @@
     <FeatureCarousel {dark} />
   </div>
 
+  <!-- 3. Measured macOS resource benchmark (Lowkey 0.7 vs Spotify 1.3.9) -->
+  <div class="slide">
+    <BenchmarkSlide bind:methodOpen />
+  </div>
 
-  <!-- 3. Privacy, download and footer share the last slide -->
+  <!-- 4. Privacy, download and footer share the last slide -->
   <div class="slide last">
   <section class="close-sec" id="get" aria-labelledby="get-title">
     <div class="wrap">
@@ -301,10 +307,10 @@
 <button
   type="button"
   class="to-top"
-  class:show={showTop && !previewExpanded}
+  class:show={showTop && !previewExpanded && !methodOpen}
   onclick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
   aria-label="Back to top"
-  tabindex={showTop && !previewExpanded ? 0 : -1}
+  tabindex={showTop && !previewExpanded && !methodOpen ? 0 : -1}
 >
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
 </button>
@@ -318,7 +324,7 @@
     overscroll-behavior: none;
   }
 
-  /* Three full-screen slides; the wheel snaps one at a time, like reels. */
+  /* Four full-screen slides; the wheel snaps one at a time, like reels. */
   :global(html:has(.page)) {
     scroll-snap-type: y mandatory;
   }
