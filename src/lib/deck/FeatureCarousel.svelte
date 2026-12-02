@@ -896,11 +896,16 @@
   .win-glass.dark {
     background: rgb(14 14 20 / 0.2);
   }
+  /* The page's zoom moved from the frame into a scale: WebKit zooms a frame's content with its zoomed parent but lays it
+     out unzoomed, cropping the app. One frame px still equals one .win px, so the cursor's coordinates hold. */
   iframe {
+    zoom: calc(1 / var(--zoom, 1));
     position: relative;
     display: block;
-    width: 100%;
-    height: 100%;
+    width: calc(100% / var(--zoom, 1));
+    height: calc(100% / var(--zoom, 1));
+    transform: scale(var(--zoom, 1));
+    transform-origin: 0 0;
     border: 0;
     background: transparent;
     /* A preview, not a toy: the hero window is the one to click around in. */

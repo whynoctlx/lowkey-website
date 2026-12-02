@@ -266,7 +266,6 @@
             src="/demo?embed"
             title="Lowkey interactive preview"
             class:interactive
-            class:zoomed={frameZoom !== 1}
             style:--z={frameZoom}
             onload={connectApp}
           ></iframe>
@@ -449,13 +448,21 @@
     backdrop-filter: blur(28px) saturate(1.65);
   }
 
+  /* The page's zoom is cancelled on the frame and folded into its scale instead: WebKit zooms a frame's content with
+     its zoomed parent but lays it out unzoomed, so the app came out 10% too big and cropped (and flickered). */
   .viewport iframe {
-    position: relative;
+    --k: calc(var(--z, 1) * var(--zoom, 1));
+    zoom: calc(1 / var(--zoom, 1));
+    position: absolute;
+    top: 0;
+    left: 0;
     z-index: 1;
     isolation: isolate;
     display: block;
-    width: 100%;
-    height: 100%;
+    width: calc(100% / var(--k));
+    height: calc(100% / var(--k));
+    transform: scale(var(--k));
+    transform-origin: 0 0;
     border: 0;
     background: transparent;
     pointer-events: none;
@@ -466,15 +473,6 @@
   }
   .viewport iframe.interactive {
     pointer-events: auto;
-  }
-  .viewport iframe.zoomed {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: calc(100% / var(--z, 1));
-    height: calc(100% / var(--z, 1));
-    transform: scale(var(--z, 1));
-    transform-origin: 0 0;
   }
   .viewport.ready iframe {
     opacity: 1;

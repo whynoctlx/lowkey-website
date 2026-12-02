@@ -16,6 +16,8 @@
   const handoff = $derived(!!data.open || data.redirectError);
   /** Copy link redirects opened, all time (api/redirects); hidden while 0. */
   let redirects = $state(0);
+  /** Counted downloads, all time (api/downloads); hidden while 0. */
+  let downloads = $state(0);
 
   type Subpage =
     | { kind: "privacy" }
@@ -121,11 +123,15 @@
     };
     window.addEventListener("wheel", onWheel, { passive: false });
 
-    if (!handoff)
-      fetch("/api/redirects")
+    const total = (url: string, set: (n: number) => void) =>
+      fetch(url)
         .then((r) => (r.ok ? r.json() : Promise.reject()))
-        .then((r: { total: number }) => (redirects = Number(r.total) || 0))
+        .then((r: { total: number }) => set(Number(r.total) || 0))
         .catch(() => {});
+    if (!handoff) {
+      total("/api/redirects", (n) => (redirects = n));
+      total("/api/downloads", (n) => (downloads = n));
+    }
 
     fetch("https://api.github.com/repos/whynoctlx/lowkey-build/releases/latest")
       .then((r) => (r.ok ? r.json() : Promise.reject()))
@@ -236,33 +242,70 @@
   <div class="slide last">
   <section class="close-sec" id="get" aria-labelledby="get-title">
     <div class="wrap">
-      <!-- The download: a quiet surface card, the icon carries the colour. -->
+      <!-- The download, drawn like the DMG's background: dotted paper, pen ink, a highlighter, notes taped on. -->
       <div class="close-card">
-        <img class="close-icon" src="/art/lowkey.svg" alt="" aria-hidden="true" width="84" height="84" />
-        <h2 id="get-title">Ready when you are.</h2>
-        <p class="final-sub">Your playlists, likes and streams stay untouched.</p>
+        <svg class="pen-defs" aria-hidden="true">
+          <filter id="pen" x="-5%" y="-5%" width="110%" height="110%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="9" />
+            <feDisplacementMap in="SourceGraphic" scale="2.4" />
+          </filter>
+        </svg>
 
-        <div class="cta-row">
-          <a class="btn-solid glass" href={DOWNLOAD("mac")} onclick={dl("mac")}>
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" />
-            </svg>
-            <span>Download for macOS</span>
-          </a>
+        <div class="pitch">
+          <div class="sticker" aria-hidden="true">
+            <img class="close-icon" src="/art/lowkey.svg" alt="" width="84" height="84" />
+            <i class="tape"></i>
+          </div>
+          <h2 id="get-title" class="hand">keep it <mark>lowkey.</mark></h2>
+          <p class="final-sub hand">all of your spotify music.<br />none of spotify’s ideas about it.</p>
 
-          <a
-            class="btn-soft ghost"
-            href={releaseVersion ? `/?changelog=${encodeURIComponent(releaseVersion)}.md` : "/?changelog"}
-            onclick={(e) => (e.preventDefault(), openSubpage({ kind: "changelog", version: releaseVersion }))}
-          >
-            <span>{releaseVersion ? `What’s new in ${releaseVersion}` : "Changelogs"}</span>
-          </a>
+          <div class="cta-row">
+            <p class="psst hand" aria-hidden="true">
+              psst. it’s free
+              <svg viewBox="0 0 52 40"><path d="M6 10 C 22 5, 36 12, 37 33" /><path d="M31 27 L 37 34 L 43 26" /></svg>
+            </p>
+            <a class="btn-solid ink" href={DOWNLOAD("mac")} onclick={dl("mac")}>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" />
+              </svg>
+              <span>Download for macOS</span>
+            </a>
+            <a
+              class="btn-soft ghost scribble"
+              href={releaseVersion ? `/?changelog=${encodeURIComponent(releaseVersion)}.md` : "/?changelog"}
+              onclick={(e) => (e.preventDefault(), openSubpage({ kind: "changelog", version: releaseVersion }))}
+            >
+              <span>{releaseVersion ? `What’s new in ${releaseVersion} →` : "Changelogs →"}</span>
+            </a>
+          </div>
         </div>
 
-        <p class="fine">Apple Silicon Macs · Needs Spotify Premium and a Soloist API key, guided in Settings</p>
-        {#if redirects > 0}
-          <p class="fine shared">{redirects.toLocaleString("en")} shared {redirects === 1 ? "link" : "links"} opened from Lowkey</p>
-        {/if}
+        <div class="notes">
+          <div class="index-card hand">
+            <p class="list-title">things lowkey will never do:</p>
+            <ul>
+              <li><s>autoplay a podcast you didn’t ask for</s></li>
+              <li><s>sell you an audiobook mid-chorus</s></li>
+              <li><s>turn your 3am sad songs into a “daylist”</s></li>
+              <li><s>tell the whole world in december</s></li>
+              <li class="yes">play the song. that’s it.</li>
+            </ul>
+          </div>
+
+          {#if downloads > 0 || redirects > 0}
+            <div class="sticky hand">
+              <i class="tape" aria-hidden="true"></i>
+              <p class="sticky-title">the lowkey club, so far</p>
+              {#if downloads > 0}
+                <p><b>{downloads.toLocaleString("en")}</b> {downloads === 1 ? "mac went quiet" : "macs went quiet"}</p>
+              {/if}
+              {#if redirects > 0}
+                <p><b>{redirects.toLocaleString("en")}</b> {redirects === 1 ? "song" : "songs"} passed along</p>
+              {/if}
+              <p class="aside">(we’d tell you more, but we don’t track you)</p>
+            </div>
+          {/if}
+        </div>
       </div>
 
       <p class="private">
@@ -318,6 +361,10 @@
 
 <style>
   :global(html.subpage-init) .page { opacity: 0; }
+  /* Fullscreen preview: the slides below would composite through it while scrolling (they fought over who's on top). */
+  :global(html.preview-expanded) .slide:not(.hero) {
+    visibility: hidden;
+  }
   :global(html.preview-expanded),
   :global(html.preview-expanded body) {
     overflow: hidden;
@@ -624,62 +671,242 @@
     margin: 0 auto;
   }
 
+  /* Paper and pen from the DMG background; dark mode turns it into a night page with chalky ink. */
   .close-card {
+    --paper: #fbfaf6;
+    --dots: #d9d5c8;
+    --ink: #26324f;
+    --pen-red: #c0392b;
+    --marker: rgb(255 213 74 / 0.55);
+    --note: #fff3a8;
+    --card: #fffefb;
     position: relative;
     isolation: isolate;
-    overflow: hidden;
-    min-height: clamp(340px, calc(100svh / var(--zoom) - 380px), 620px);
-    padding: 36px var(--gut);
+    padding: clamp(28px, 3.5vw, 44px) clamp(24px, 5vw, 64px);
     border-radius: clamp(16px, 2vw, 22px);
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: clamp(32px, 5vw, 72px);
+    color: var(--ink);
+    background: var(--paper) radial-gradient(circle, var(--dots) 1px, transparent 1.3px) 10px 10px / 20px 20px;
+    box-shadow: 0 0 0 0.5px var(--border-strong), 0 24px 60px -30px rgb(0 0 0 / 0.3);
+  }
+  :global(html.dark) .close-card {
+    --paper: #17181e;
+    --dots: #2c2e38;
+    --ink: #d9dcec;
+    --pen-red: #ff7d6e;
+    --marker: rgb(180 138 240 / 0.42);
+    --note: #3b3550;
+    --card: #1f2029;
+  }
+  .pen-defs {
+    position: absolute;
+    width: 0;
+    height: 0;
+  }
+  .hand {
+    font-family: "Bradley Hand", "Noteworthy", "Segoe Print", cursive;
+  }
+
+  .pitch {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    color: var(--fg);
-    background: var(--surface);
-    box-shadow: 0 0 0 0.5px var(--border-strong);
+    align-items: flex-start;
+    text-align: left;
   }
-  /* One faint accent glow behind the icon, nothing else. */
-  .close-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: radial-gradient(42% 46% at 50% 30%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%);
+  /* The icon taped onto the page like a sticker. */
+  .sticker {
+    position: relative;
+    margin-bottom: 22px;
+    transform: rotate(-5deg);
   }
   .close-icon {
-    width: 84px;
-    height: 84px;
-    margin-bottom: 22px;
+    display: block;
+    width: 76px;
+    height: 76px;
     border-radius: 22%;
-    box-shadow: 0 0 0 0.5px var(--border-strong), 0 18px 40px -14px rgb(0 0 0 / 0.35);
+    box-shadow: 0 0 0 0.5px rgb(0 0 0 / 0.2), 0 16px 30px -12px rgb(0 0 0 / 0.45);
+  }
+  .tape {
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    width: 54px;
+    height: 18px;
+    translate: -50% 0;
+    rotate: 8deg;
+    background: var(--marker);
+    clip-path: polygon(3% 0, 97% 4%, 100% 50%, 96% 100%, 2% 96%, 0 48%);
   }
   .close-card h2 {
     margin: 0;
-    font-size: clamp(32px, 4vw, 48px);
-    font-weight: 660;
-    line-height: 1.08;
-    letter-spacing: -0.034em;
-    text-wrap: balance;
+    font-size: clamp(40px, 5.2vw, 64px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    transform: rotate(-1.5deg);
+  }
+  /* The highlighter swipe: a lopsided band across the lower half of the words. */
+  .close-card mark {
+    color: inherit;
+    padding: 0 0.12em;
+    background: linear-gradient(176deg, transparent 50%, var(--marker) 50% 88%, transparent 88%);
   }
   .close-card .final-sub {
-    margin: 12px auto 0;
-    font-size: 16px;
-    line-height: 1.5;
-    color: var(--fg-2);
+    margin: 16px 0 0;
+    font-size: clamp(17px, 1.7vw, 20px);
+    line-height: 1.45;
+    opacity: 0.85;
   }
   .close-card .cta-row {
-    margin-top: 26px;
+    position: relative;
+    margin-top: 58px;
+    justify-content: flex-start;
   }
-  .close-card .fine {
-    margin: 22px 0 0;
-    font-size: 12px;
-    color: var(--fg-3);
+  /* A margin note above the button, its arrow dropping into it. */
+  .psst {
+    position: absolute;
+    bottom: calc(100% + 2px);
+    left: 4px;
+    margin: 0;
+    display: flex;
+    align-items: flex-start;
+    font-size: 16px;
+    white-space: nowrap;
+    color: var(--pen-red);
+    transform: rotate(-3deg);
   }
-  .close-card .fine.shared {
-    margin-top: 6px;
+  .psst svg {
+    width: 52px;
+    height: 40px;
+    margin: 8px 0 0 2px;
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    filter: url(#pen);
+  }
+  .btn-solid.ink {
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+    box-shadow: 2px 3px 0 color-mix(in srgb, var(--ink) 25%, transparent);
+  }
+  .btn-solid.ink:hover {
+    background: color-mix(in srgb, var(--ink) 88%, var(--paper));
+  }
+  .btn-soft.scribble {
+    color: var(--ink);
+    text-decoration: underline wavy color-mix(in srgb, var(--pen-red) 70%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+  }
+
+  /* An index card with the satire, a sticky note with the numbers slapped over its corner. */
+  .notes {
+    position: relative;
+  }
+  .index-card {
+    position: relative;
+    padding: 22px 26px 20px 46px;
+    border-radius: 3px;
+    background:
+      linear-gradient(to right, transparent 32px, color-mix(in srgb, var(--pen-red) 45%, transparent) 32px 33px, transparent 33px),
+      repeating-linear-gradient(to bottom, transparent 0 29px, color-mix(in srgb, #5b8bd0 22%, transparent) 29px 30px),
+      var(--card);
+    background-position: 0 0, 0 18px, 0 0;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 14px 30px -16px rgb(0 0 0 / 0.3);
+    transform: rotate(1.5deg);
+  }
+  .list-title {
+    margin: 0 0 4px;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 30px;
+  }
+  .index-card ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .index-card li {
+    position: relative;
+    font-size: 16px;
+    line-height: 30px;
+  }
+  .index-card li::before {
+    content: "✗";
+    position: absolute;
+    left: -22px;
+    color: var(--pen-red);
+  }
+  .index-card li.yes::before {
+    content: "✓";
+    font-weight: 700;
+  }
+  .index-card s {
+    text-decoration: line-through var(--pen-red) 1.5px;
+    opacity: 0.6;
+  }
+  .index-card li.yes {
+    font-weight: 700;
+  }
+  .sticky {
+    position: relative;
+    width: 230px;
+    margin: -26px -10px 0 auto;
+    padding: 20px 18px 16px;
+    background: var(--note);
+    box-shadow: 0 2px 3px rgb(0 0 0 / 0.08), 0 18px 30px -14px rgb(0 0 0 / 0.35);
+    transform: rotate(-4deg);
+  }
+  .sticky p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .sticky .sticky-title {
+    margin-bottom: 6px;
+    font-size: 13px;
+    color: var(--pen-red);
+  }
+  .sticky b {
+    font-size: 26px;
+    font-weight: 700;
     font-variant-numeric: tabular-nums;
+    margin-right: 2px;
+  }
+  .sticky .aside {
+    margin-top: 8px;
+    font-size: 12px;
+    opacity: 0.65;
+  }
+
+  @media (max-width: 900px) {
+    .close-card {
+      grid-template-columns: 1fr;
+    }
+    .sticky {
+      margin-right: 8px;
+    }
+  }
+  @media (max-width: 480px) {
+    .psst {
+      display: none;
+    }
+    .close-card .cta-row {
+      margin-top: 28px;
+    }
+    .index-card {
+      padding-left: 40px;
+    }
+    .sticky {
+      width: auto;
+      margin: -14px 14px 0;
+    }
   }
 
   /* One quiet line under the card, its width: the promise, then where it is written down. */
