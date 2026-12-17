@@ -11,6 +11,14 @@ export const prerender = false;
 const BOT = /Discordbot|Twitterbot|Slackbot|WhatsApp|TelegramBot|facebookexternalhit|Applebot|LinkedInBot|Embedly|SkypeUriPreview|bot|crawler|spider/i;
 
 export const load: PageServerLoad = async ({ url, request, setHeaders }) => {
+  // The pages used to live in the query (`/?privacy`, `/?tos`, `/?changelog=0.8.md`); old links, the 0.x app's too, land here.
+  const q = url.searchParams;
+  if (q.has("privacy")) redirect(301, "/privacy");
+  if (q.has("tos") || q.has("terms")) redirect(301, "/tos");
+  if (q.has("changelog")) {
+    const v = q.get("changelog")?.trim().replace(/\.md$/i, "").replace(/^v/i, "");
+    redirect(301, v ? `/changelogs/${encodeURIComponent(v)}` : "/changelogs");
+  }
   const token = url.searchParams.get("redirect");
   if (token !== null) {
     setHeaders({ "cache-control": "no-store" });

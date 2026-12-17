@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
-  <!-- The Lowkey mark on a dark sleeve: the demo's opening track. -->
+  <!-- The Lowkey mark on a dark sleeve. -->
   <defs>
     <linearGradient id="bg" x2="0" y2="1"><stop offset="0" stop-color="#1c1d26" /><stop offset="1" stop-color="#0e0e12" /></linearGradient>
     <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9e9ee" /><stop offset="1" stop-color="#8d93c9" /></linearGradient>

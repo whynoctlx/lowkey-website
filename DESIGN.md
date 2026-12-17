@@ -1,239 +1,245 @@
 ---
 name: Lowkey
-description: Spotify, quieter. The site in the app's own native Mac look, presenting a native, lightweight Spotify desktop player.
+description: Spotify, quieter. A light, warm-paper site with dusk light from the Lowkey icon, presenting a native, lightweight Spotify player for the Mac.
 colors:
-  bg: "#f4f4f5"
-  panel: "#ffffff"
-  fg: "#111113"
-  fg-2: "#52525b"
-  fg-3: "#6b6b73"
-  border: "#e7e7ea"
-  border-strong: "#d4d4d8"
-  accent: "#9b5de5"
-  on-accent: "#ffffff"
+  paper: "#fbf8f4"
+  ink: "#17141f"
+  ink-2: "#5c566a"
+  ink-3: "#8f889c"
+  line: "rgb(23 20 31 / 0.08)"
+  violet: "#7c4dff"
+  pink: "#ff4fa3"
+  peach: "#ff9a62"
+  rose: "#e2477d"
+  live: "#2fa84f"
+  web: "#c2185b"
+gradients:
+  dusk: "linear-gradient(100deg, #7c4dff, #ff4fa3 55%, #ff9a62)"
 typography:
+  family: "-apple-system, BlinkMacSystemFont, SF Pro Text, system-ui, sans-serif"
   display:
-    fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro, system-ui, sans-serif"
-    fontSize: "clamp(44px, 6.2vw, 80px)"
-    fontWeight: 700
-    lineHeight: 1.04
-    letterSpacing: "-0.03em"
+    fontSize: "clamp(56px, 9vw, 120px)"
+    fontWeight: 800
+    lineHeight: 0.98
+    letterSpacing: "-0.05em"
   headline:
-    fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro, system-ui, sans-serif"
-    fontSize: "clamp(30px, 3vw, 44px)"
-    fontWeight: 700
-    lineHeight: 1.08
-    letterSpacing: "-0.022em"
-  figure:
-    fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro, system-ui, sans-serif"
-    fontSize: "clamp(20px, 1.8vw, 26px)"
-    fontWeight: 700
-    letterSpacing: "-0.02em"
-    fontFeature: "tnum"
+    fontSize: "clamp(40px, 5.6vw, 76px)"
+    fontWeight: 800
+    lineHeight: 1.02
+    letterSpacing: "-0.045em"
+  doc-title:
+    fontSize: "clamp(44px, 6vw, 76px)"
+    fontWeight: 800
+    lineHeight: 1.02
+    letterSpacing: "-0.045em"
   lead:
-    fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro, system-ui, sans-serif"
-    fontSize: "clamp(17px, 1.4vw, 21px)"
+    fontSize: "clamp(18px, 1.6vw, 22px)"
     fontWeight: 400
-    lineHeight: 1.42
-    letterSpacing: "-0.01em"
-  body:
-    fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro, system-ui, sans-serif"
+    lineHeight: 1.45
+    letterSpacing: "-0.012em"
+  prose:
     fontSize: "17px"
     fontWeight: 400
-    lineHeight: 1.47
-    letterSpacing: "-0.008em"
-  label:
-    fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro, system-ui, sans-serif"
-    fontSize: "13px"
-    fontWeight: 500
+    lineHeight: 1.72
+  figure:
+    fontSize: "clamp(44px, 5vw, 64px)"
+    fontWeight: 800
+    lineHeight: 1
+    letterSpacing: "-0.045em"
+  eyebrow:
+    fontSize: "14px"
+    fontWeight: 600
   button:
-    fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro, system-ui, sans-serif"
-    fontSize: "15px"
-    fontWeight: 500
-    letterSpacing: "-0.01em"
-  mark:
-    fontFamily: "-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro, system-ui, sans-serif"
-    fontSize: "15px"
+    fontSize: "17px"
     fontWeight: 600
     letterSpacing: "-0.01em"
+  fine:
+    fontSize: "13px"
+    fontWeight: 500
 rounded:
-  sm: "6px"
-  md: "10px"
-  lg: "12px"
-  full: "999px"
+  icon: "4px"
+  window: "14px"
+  qa: "20px"
+  panel: "28px"
+  panel-lg: "32px"
+  cta: "clamp(28px, 4vw, 44px)"
+  pill: "999px"
 spacing:
-  sp-1: "4px"
-  sp-2: "8px"
-  sp-3: "12px"
-  sp-4: "16px"
-  sp-5: "24px"
-  sp-6: "32px"
-  sp-7: "48px"
-  gutter: "clamp(16px, 3.2vw, 48px)"
-  column: "min(30vw, 400px)"
-  bar: "52px"
+  gutter: "clamp(20px, 5vw, 56px)"
+  page: "1080px"
+  panel-max: "1180px"
+  chapter-pad: "clamp(80px, 12vh, 140px) 20px"
+  head-gap: "56px"
+motion:
+  ease: "cubic-bezier(0.22, 1, 0.36, 1)"
 components:
-  button-raised:
-    background: "{colors.accent} gradient (--raised)"
-    textColor: "{colors.on-accent}"
-    typography: "{typography.button}"
-    rounded: "{rounded.md}"
-    padding: "0 24px"
-    height: "40px"
-  button-neutral:
-    background: "glass (--raised-n)"
-    textColor: "{colors.fg}"
-    typography: "{typography.button}"
-    rounded: "{rounded.md}"
-    padding: "0 24px"
-    height: "40px"
-  button-small:
-    background: "{colors.accent} gradient (--raised)"
-    textColor: "{colors.on-accent}"
-    rounded: "{rounded.sm}"
-    padding: "0 12px"
-    height: "28px"
-  back-to-top:
-    background: "glass (--raised-n)"
-    textColor: "{colors.fg-2}"
-    rounded: "{rounded.full}"
-    size: "36px"
-  grouped-list:
-    backgroundColor: "{colors.panel}"
-    rounded: "{rounded.md}"
+  button-ink:
+    background: "{colors.ink}"
+    textColor: "#ffffff"
+    rounded: "{rounded.pill}"
+    height: "52px"
+    padding: "0 28px"
+  button-ghost:
+    background: "transparent, 1px inset ring rgb(23 20 31 / 0.14)"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.pill}"
+    height: "52px"
+    padding: "0 28px"
+  eyebrow:
+    background: "rgb(255 255 255 / 0.7), 1px {colors.line} ring"
+    textColor: "{colors.violet}"
+    rounded: "{rounded.pill}"
+    padding: "6px 14px"
+  panel:
+    background: "{colors.line} (the 1px gaps), cells rgb(255 255 255 / 0.82–0.85)"
+    rounded: "{rounded.panel}"
+    shadow: "0 0 0 1px {colors.line}, 0 40px 80px -50px rgb(23 20 31 / 0.3)"
   footer:
-    backgroundColor: "{colors.panel}"
-    textColor: "{colors.fg-3}"
+    textColor: "{colors.ink-2}, hover/current {colors.violet}"
 ---
 
 # Design System: Lowkey
 
 ## Overview
 
-**Creative North Star: "The App, Opened Up"**
+**Creative North Star: "Quiet paper at dusk"**
 
-The site wears the app's own native Mac look: the system font (SF Pro), the app's neutrals and purple accent, glass bars, raised buttons and grouped lists like System Settings. Site and live demo window read as one product, not a sleeve around it.
+Every page sits on warm paper (#fbf8f4) in deep ink, lit by soft pools of the dusk colours from the Lowkey icon's sunset: violet, pink and peach. The one loud thing is the dusk gradient, and it only ever fills a few words of a headline. Everything else is calm: hairlines, white panels, plenty of room.
 
-The page is a presentation, one chapter per screen. The sun-and-sea horizon from the Lowkey icon opens and closes it (hero and close). Between them the live demo window sits on a fixed stage right of the copy and plays one act per chapter; the camera glides in on what the chapter is about.
+The home page (`Presentation.svelte`) is a long scroll of full-screen chapters: hero, Lowkey vs Spotify, features, under the hood, privacy, Lowkey 1.0, and a closing download card with the FAQ. The changelogs, privacy and terms share one reading frame (`DocShell.svelte`), and the `?<Spotify link>` handoff is a single card (`HandoffPage.svelte`). All of them end on the same footer (`Footer.svelte`).
 
-Light and dark are both first-class: every token flips under `prefers-color-scheme: dark`.
+The app itself never appears. Where a page shows it, it's a small hand-drawn HTML mock in the app's own palettes (`V1Features.svelte`, `V1Compare.svelte`), with made-up music.
 
-**Key Characteristics:**
-- SF Pro via the system stack only; no web fonts.
-- Tokens copied from the app (src/lib/app/app.css): same neutrals, accent, glass, raised edges.
-- 4px spacing scale (`--sp-1`..`--sp-7`), radii 6 / 10 / 12.
-- Glass toolbar and chapter rail, raised accent primary, neutral raised secondary.
-- Grouped lists on a panel with inset hairlines.
-- Two curves: `--e` (app ease-out) for arrivals and UI, `--glide` for the stage and camera.
+**Light only, on purpose.** There is no dark mode: no dark tokens, `color-scheme: light`, one `theme-color` (paper).
+
+**Key characteristics:**
+- System font (SF Pro) only; no web fonts.
+- Page palettes are local to each page (`--paper`, `--ink…`, `--violet` on `.v1`; re-pointed `--bg`, `--fg…`, `--accent` on `.doc` and `.handoff`). `src/app.css` holds the base reset, global tokens and `.wordmark`.
+- Big, heavy, tightly tracked headlines (800, -0.045em) against light body copy in ink-2.
+- Panels cut into cells by 1px hairline gaps, never boxed cards with gaps between them.
+- Background light: radial gradient pools plus a faint 24px dot grid, both masked so they fade out before a section's edge.
+- One curve, `cubic-bezier(0.22, 1, 0.36, 1)`, for arrivals, hovers and opening.
 
 ## Colors
 
-### Accent
-- **Accent** (`--accent`): #9b5de5, dark #b48af0. Primary button fill (as the `--raised` gradient), the bar's Download, the current rail tick, Lowkey's size figure and bar, step numerals (on a 14% wash), the live caption dot, the note link. `--on-accent` is #fff, dark #141416.
+### Ink and paper
+- **paper** #fbf8f4: page ground on every page (`body:has(.v1)` too, so overscroll matches).
+- **ink** #17141f: headlines, primary text, the Download button.
+- **ink-2** #5c566a: body copy, leads, footer links.
+- **ink-3** #8f889c: fine print, captions, measured notes, FAQ numerals, footer disclaimer.
+- **line** rgb(23 20 31 / 0.08): hairlines, panel gaps, rings round pills and cards.
 
-### Neutral
-- **bg** #f4f4f5 / #0b0b0c: page ground.
-- **panel** #fff / #141416: grouped lists, footer; base of `--glass`.
-- **fg** #111113 / #ededef: headings, primary text.
-- **fg-2** #52525b / #a1a1aa: body copy, nav links, list notes.
-- **fg-3** #6b6b73 / #82828c: fine print, captions, idle hover ticks.
-- **border** #e7e7ea / #232327 and **border-strong** #d4d4d8 / #323238: hairlines (0.5px), idle rail ticks, list outline.
-- **glass**: panel at 72% (dark 66%) with `blur(24px) saturate(1.6)`.
+### Dusk
+- **violet** #7c4dff: the accent. Eyebrows, links, focus outlines, icons, the open FAQ item, Lowkey's side of a comparison, footer hover.
+- **pink** #ff4fa3 and **peach** #ff9a62: only in the dusk gradient and the background light pools. Peach chapters (`.chapter.peach`) switch the eyebrow and check marks to **rose** #e2477d.
+- **dusk** gradient (100deg, violet → pink 55% → peach): clipped to text with `.grad` on one phrase per headline ("Just quieter.", "Not for long.", "lowkey."), on big figures and on the "next" Activity Monitor's version pill.
 
-### The Horizon's own palette
-The Sky component keeps the icon's colours: sky #f8f8fa to #e6e7f2, sea #dcdeec to #eeeff3, indigo sun #8a93e6 to #434a9c, bands rgb(94 106 210). Night: sky #0e1016 to #23263b, sea #141624 to #0c0d12, pale sun #f6f6fa to #a2a8dc, bands rgb(222 225 255). These live only in the horizon.
+### Signals
+- **live** #2fa84f: the dot in the release pill above the hero headline.
+- **web** #c2185b on a 8% pink wash: Activity Monitor rows that are part of a web browser.
+- Window lights #ff5f57 / #febc2e / #28c840 in the drawn macOS title bars.
 
-### Named Rules
-**One Accent Rule.** Purple is the only accent and marks action or Lowkey itself. Never a second hue in the site layer.
+### Named rules
+**One accent rule.** Violet is the only UI accent. Pink and peach exist only as light and inside the dusk gradient.
 
-**Same Tokens Rule.** A site colour comes from the app's token set. If the app changes a token, the site follows.
+**Gradient on words, not surfaces.** The dusk gradient fills text and tiny pills. Surfaces get it only as faint radial light (≤ 0.42 alpha, masked).
 
 ## Typography
 
-**Font:** `-apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro", system-ui, "Helvetica Neue", sans-serif`. Elsewhere than Apple platforms it falls back to the system UI font.
+**Font:** `-apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif`. `src/app.css` sets a slightly longer stack for `body` (adds SF Pro Display and Helvetica Neue).
 
 ### Hierarchy
-- **Display** (700, clamp(44px, 6.2vw, 80px), 1.04, -0.03em): hero title only.
-- **Headline** (700, clamp(30px, 3vw, 44px), 1.08, -0.022em): one per chapter; 28px at 860px and below.
-- **Lead** (400, clamp(17px, 1.4vw, 21px), 1.42): hero paragraph, max 42ch.
-- **Body** (400, 17px, 1.47, -0.008em): chapter paragraph in fg-2, max 40ch; 16px narrow.
-- **Figure** (700, clamp(20px, 1.8vw, 26px), tabular): size values.
-- **List text**: step names 15px/600, fact terms 13px/600, notes 13px fg-2.
-- **Label** (500, 13px): nav links, rail chapter name, footer links, the demo note.
-- **Fine** (12px fg-3): platform line, captions, disclaimer.
-- **Mark** (600, 15px): the "Lowkey" wordmark, sentence case.
+- **Display** (800, clamp(56px, 9vw, 120px), 0.98, -0.05em): the hero headline only.
+- **Headline** (800, clamp(40px, 5.6vw, 76px), 1.02, -0.045em, `text-wrap: balance`): one per chapter. The closing card's is larger, clamp(48px, 7vw, 96px).
+- **Doc title** (800, clamp(44px, 6vw, 76px)): changelogs, privacy, terms.
+- **Lead / sub** (400, clamp(18px, 1.6vw, 22px), 1.45, ink-2, max 36ch, balanced): under hero and chapter headlines.
+- **Figure** (800, clamp(44px, 5vw, 64px), 1, -0.045em): the "3×", "4–12×", "0" wins; tabular numerals for versions and counts.
+- **Card title** (700–800, 18–26px, -0.01 to -0.03em): wins, privacy cells, legal section titles, changelog titles.
+- **Body** (400, 14.5–17px, 1.45–1.55, ink-2): cell copy, FAQ answers.
+- **Prose** (400, 17px, 1.72, ink-2, max 68ch, `hanging-punctuation: first`): legal text and release notes; h2 24px/650 in ink.
+- **Eyebrow** (600, 14px, violet): sentence case, in a pill.
+- **Fine** (500, 13px, ink-2 or ink-3): requirements row, measured notes, footer disclaimer, terms note (12px).
 
-### Named Rules
-**Sentence Case Rule.** No tracked uppercase labels. Everything reads like macOS UI: sentence case, slight negative tracking on large sizes.
+### Uppercase
+Tracked uppercase is rare and small: `.wordmark` (600, 0.18em, the "lowkey" name on the handoff card), DocShell's rail label and prose h3/h4 (11.5–12px, 0.06–0.08em, ink-3), and the "Spotify / Lowkey" labels inside comparison drawings (10px, 0.04em). Headlines and eyebrows stay sentence case.
 
 ## Layout
 
-A 52px glass toolbar (48px narrow) spans the top, transparent while the hero is on screen. Each chapter is a full screen (100svh, min 520px) with 88px top and 64px bottom padding; copy sits in a left column of min(30vw, 400px). The stage holds the window right of that column. In the hero the window rises out of the sea; in the close it sinks below the fold.
+The home page scrolls freely with `scroll-snap-type: y proximity`. Each chapter is a full screen (`min-height: 100svh`), centred, with clamp(80px, 12vh, 140px) vertical padding and a 56px gap from the heading block to its content. Content panels top out at 1180px (features 1120px, Activity Monitors 1280px).
 
-Rhythm inside a column: 16px headline to body (24px for the hero lead), 32px to a list or button row, 8-12px between buttons and to fine print.
+The hero is a grid: release pill, headline, lead, two buttons, a requirements row and a terms note centred in the middle; three plain reasons sit at its foot, split by space, not boxes.
 
-On desktop (min-width 861px, min-height 680px, fine pointer) one wheel gesture, arrow or space moves one chapter. Elsewhere the page scrolls natively with snap per chapter.
+The closing chapter snaps to its end and holds one white card (max 1180px, radius clamp(28px, 4vw, 44px)) with the download, the download count and a two-column FAQ (sticky heading left, answers right; one column at 820px and below), then the footer.
 
-At 860px and below the window moves to the top (40svh) and copy runs beneath; nav links and the rail hide. At 560px and below buttons go full width.
+DocShell pages: content up to `--page` (1080px) inside `--gut` padding, a centred header (eyebrow, title, lede, meta pills), then a white panel. Legal sections are a two-column grid (sticky numbered title, text up to 64ch), one column at 820px and below.
 
-## Elevation & Depth
+Breakpoints are per component: 1100px (Activity Monitors stack), 1000px (privacy to 2 columns), 820px (wins, FAQ, legal stack), 760px (hero reasons stack), 520px (privacy to 1 column, tighter FAQ), 480px (Activity Monitor title hides).
 
-- **Window** (`--window`): 0.5px edge ring, short contact shadow, 28px/64px soft drop. The demo window only.
-- **Raised** (`--raised-edge`, `--raised-n-edge`): top highlight, 0.5px edge, 1px and 4/10px drops, as in the app's buttons.
-- **Glass**: toolbar (when scrolled) and rail, with a 0.5px border-strong ring.
-- **Grouped list**: 0.5px border-strong ring plus a 1px faint drop.
+## Elevation & depth
+
+Flat paper with one kind of lift: a 1px `line` ring plus a long, soft, low-alpha drop.
+- **Panel:** `0 0 0 1px line, 0 40px 80px -50px rgb(23 20 31 / 0.3)`.
+- **Violet lift** (Lowkey's own things: the CTA card, the switch panel, the "next" Activity Monitor, the open FAQ item): the same shape tinted `rgb(124 77 255 / 0.35–0.45)`.
+- **Download button:** `0 10px 24px -14px rgb(23 20 31 / 0.6)`.
+- **Chips** (`stays`): `0 0 0 1px line, 0 8px 18px -12px rgb(23 20 31 / 0.25)`.
+- **Background light:** absolutely placed pools behind content (`z-index: -1`, `isolation: isolate` on the section), plain gradients with no blur filter, so they are cheap to animate.
 
 ## Components
 
 ### Buttons
-- **Primary:** 40px tall, radius 10, 24px side padding, 15px/500, 16px stroked download glyph. `--raised` accent gradient, `--raised-edge`. Hover brightens (filter), press scales 0.98.
-- **Secondary:** same shape on `--raised-n` (glass) with `--raised-n-edge`, fg text.
-- **Small (toolbar):** 28px, radius 6, 12px padding, raised accent.
-- **Focus:** 2px accent outline, 2-3px offset, on everything focusable.
+- **Ink (primary):** 52px, pill, 0 28px, 17px/600, ink fill, white text, 18px stroked download glyph. Hover lifts 2px and the glyph drops 2px; press scales 0.97. Handoff uses a 50px version.
+- **Ghost (secondary):** same shape, transparent with a 1px inset ring, an arrow after the label that nudges 3px on hover.
+- **Focus:** 3px violet outline, 3px offset. Elsewhere 2px violet.
 
-### Toolbar
-Wordmark left (returns to chapter one), "Live demo" link and small Download right. Glass with a hairline once past the hero.
+### Pills
+Eyebrow, release pill, CTA kicker and handoff kind share one shape: 6px 14px, pill, white at 70%, 1px line ring, 14px/600. The release pill carries the green live dot and turns violet on hover.
 
-### Chapter Rail
-Glass capsule, fixed bottom-left, 36px tall. One tick per chapter: 3px wide, radius 2, 8px idle (border-strong), 12px on hover (fg-3), 18px current (accent). Then chapter number (fg-3, tabular) and name (13px/500). Hidden on the hero and close.
+### Hairline panels
+The comparison (`.cmp`, 4 columns), features (`.grid`, 5 columns with 2/3/5-wide cards), wins, privacy and the legal document are one rounded panel whose `background` is the line colour and whose cells sit 1px apart. Cells are white at 82–85% and go fully white on hover. Feature cards fade to their own tint at the foot (violet, peach, mint, sky, butter, rose).
 
-### Back to Top
-36px round, neutral raised, 15px arrow; rises 8px and fades in after the hero.
+### Comparison cells (`V1Compare`)
+Label (13px/600 violet), one sentence, then a drawing pinned to the cell's foot: Spotify's half greyscale at 60% opacity, a dashed divider, Lowkey's half in colour on a faint violet glow. The "old" set compares Lowkey 0.x with 1.0.
 
-### Grouped Lists (sizes, facts, steps)
-A panel with radius 10, 0.5px outline, rows split by inset hairlines (the first column isn't crossed, like System Settings). Sizes draw a 4px rounded bar per row; Lowkey's in accent. Steps put the numeral in a 24px accent-washed circle.
+### Activity Monitors
+Three drawn macOS windows (radius 14, traffic lights, version pill, engine tag) listing real processes; browser rows in the web pink, a usage strip and a big process count underneath. The last ("next") one has the violet lift, a dusk version pill and a dusk count.
+
+### FAQ
+Cards (radius 20, ink at 2.5%) with a numeral, the question and a plus that rotates into a minus. One open at a time; the open card turns white with the violet lift and its answer opens by animating `grid-template-rows` 0fr → 1fr while the text fades and rises 6px.
+
+### DocShell
+Paper with the dusk light and dot grid in the top 720px. Header pills, a meta row of 28px pills (`.hot` in a 14% violet wash), a sticky 200px rail beside the prose on changelog detail pages, and a white panel (radius 32) for the content. The changelog list is one whole-card link per release: big version number, title, summary, tag pills and an arrow that slides 4px on hover; the latest has a faint violet light.
+
+### Handoff card
+Max 380px, radius 24, white at 90%, a light panel shadow, on the dusk light. The mark in a 48px tile (breathes while opening), a 26px/700 headline, the item kind in ink-3 ("Song from Spotify"), one 46px ink button and "Open in Spotify instead" as a plain text link. If the app didn't take the link, a hint slides open under a hairline with a violet Download link. `/handoff` shows it with a sample song and opens nothing (`test` prop).
 
 ### Footer
-Panel band with a hairline on top: 13px/500 links in fg-2, then 12px/1.5 disclaimer in fg-3.
+Centred, own fixed colours (so it looks the same on any page): 14px/600 links in ink-2, violet on hover and for the current page, Home hidden on the home page, then the 13px ink-3 line "Unofficial, not affiliated with Spotify AB."
 
-### Horizon (Sky)
-The icon made real behind the hero and close: sky gradient, a sun clipped at the horizon and cut by haze stripes, a halo, reflection bands narrowing toward the viewer. Its colours are its own. Animations stop under reduced motion.
-
-### Live Demo Window
-The real app at `/demo?embed` in an inert iframe (no focus, no pointer), driven from the page. Radius 12, `--window` shadow. A highlight ring (radius 10, accent) marks what's pressed; a caption under the window says what's happening, with a pulsing accent dot.
+### Scroll hint
+Fixed bottom right: "Scroll to explore" in 13px ink-3 beside a 36px hairline with a violet dot gliding down it. Shows 0.8s after load, hides once the closing chapter is in view.
 
 ## Motion
 
-- **Arrivals** (`--e`, cubic-bezier(0.22, 1, 0.36, 1)): chapter copy fades in, rises 12px and unblurs from 4px (opacity and blur 0.9s, translate 1.1s), staggered 90ms after 100ms.
-- **Stage and camera** (`--glide`, cubic-bezier(0.45, 0, 0.2, 1)): stage 1.4s, camera zoom 1.2s, the highlight ring 0.6s (instant while it follows a drag).
-- **Pointer** in the demo: a Mac arrow glides to each target (`--snap`, cubic-bezier(0.32, 0.72, 0, 1), 0.7s), dips on the click and sends an accent ripple (0.6s); the pressed control scales 0.95 over 480ms. The camera follows on `--snap` over 0.85s. Act pauses run at 0.7× (`PACE`).
-- **Status** under the window: an accent "Playing" pill with a live equaliser while an act plays; a neutral raised "Replay" (or "Play" after a jump) once it has ended.
-- **Captions:** the new one rises 4px and fades in (450ms, 120ms delay); the old one fades out in 160ms.
-- Reduced motion removes the reveal, bars, stage glide, camera and paging animation.
+- **Hero entrance:** each item fades in, rises 18px and unblurs from 8px over 1s, staggered 100/180/260/340ms; the reasons follow at 420ms.
+- **Scroll arrivals:** `.rise` elements fade in and rise 24px (opacity 1s, translate 1.1s) when 15% visible, once. Comparison cells stagger 60ms.
+- **Light:** background pools drift (translate 4%/6%, scale 1.08) over 16–24s, alternating.
+- **Page to page:** a 0.28s view-transition cross-fade where supported.
+- **Drawings** loop their own small animations (gliding titles, sliding covers, equalisers) inside the feature and comparison cells.
+- **Reduced motion:** no drift, no entrance, `.rise` shown at once, no smooth scroll, FAQ opens without transition, drawings stop.
 
 ## Do's and Don'ts
 
-### Do:
-- **Do** take colours, radii, glass and shadows from the app's tokens.
-- **Do** set type in the system stack, bold and tight for headings, 17px/1.47 for body.
-- **Do** space on the 4px scale.
-- **Do** group related rows in a panel with inset hairlines.
-- **Do** give every new token a dark counterpart.
-- **Do** keep one chapter per screen, copy left, window on the stage.
+### Do
+- **Do** keep every page light, on paper, in ink.
+- **Do** put the dusk gradient on one phrase per headline, no more.
+- **Do** build groups as one hairline panel, not separate cards.
+- **Do** fade background light out before a section's edge, so sections meet on plain paper.
+- **Do** keep claims measured and dated ("Lowkey 0.7 and Spotify 1.3.9, … Mac mini M4 Pro").
+- **Do** draw the app in HTML with its own palettes and made-up music.
 
-### Don't:
+### Don't
 - **Don't** load a web font.
-- **Don't** add a second accent or sample colours from covers.
-- **Don't** use tracked uppercase labels or kickers above headlines.
-- **Don't** let the demo window take focus or pointer input; it's a performance.
-- **Don't** give anything but the demo window the `--window` shadow.
+- **Don't** add a second UI accent; pink and peach are light, not buttons.
+- **Don't** use blur filters for background light.
+- **Don't** show real screenshots, invented testimonials or user counts.
+- **Don't** add a dark mode to a page without first giving every page-local token a dark counterpart.

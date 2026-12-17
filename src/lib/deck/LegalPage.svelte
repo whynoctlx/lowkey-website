@@ -5,12 +5,8 @@
 
   let {
     kind,
-    onHome,
-    onNav,
   }: {
     kind: "privacy" | "terms";
-    onHome?: () => void;
-    onNav?: (to: "privacy" | "terms" | "changelog") => void;
   } = $props();
   const data = $derived(legal[kind]);
 </script>
@@ -19,8 +15,9 @@
   <title>{data.title} · Lowkey</title>
 </svelte:head>
 
-<DocShell active={kind} {onHome} {onNav}>
+<DocShell active={kind}>
   <header>
+    <p class="eyebrow">Legal</p>
     <h1>{data.title}</h1>
     <p class="lede">{data.lede}</p>
     <div class="meta">
@@ -29,7 +26,7 @@
     </div>
   </header>
 
-  <article class="doc">
+  <article class="doc panel">
     {#each data.doc as [name, blocks], n (name)}
       <section class="sec">
         <h2><span class="num">{String(n + 1).padStart(2, "0")}</span>{name}</h2>
@@ -52,28 +49,28 @@
 </DocShell>
 
 <style>
-  /* Editorial rows: number and title on the left, the text on the right, a hairline between sections. */
+  /* One white panel: number and title on the left, the text on the right, a hairline between sections. */
   .doc {
-    margin-top: clamp(56px, 8vh, 96px);
+    max-width: 1080px;
+    margin: clamp(48px, 7vh, 80px) auto 0;
   }
   .sec {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 64ch);
-    gap: clamp(32px, 6vw, 96px);
-    padding: clamp(32px, 5vh, 48px) 0;
-    border-top: 0.5px solid var(--border);
+    gap: clamp(32px, 6vw, 80px);
+    padding: clamp(32px, 5vh, 48px) clamp(24px, 4vw, 56px);
   }
-  .sec:last-child {
-    border-bottom: 0.5px solid var(--border);
+  .sec + .sec {
+    border-top: 1px solid var(--border);
   }
   h2 {
     position: sticky;
-    top: 88px;
+    top: 32px;
     align-self: start;
     margin: 0;
     font-size: clamp(20px, 1.9vw, 26px);
-    font-weight: 650;
-    letter-spacing: -0.022em;
+    font-weight: 800;
+    letter-spacing: -0.03em;
     line-height: 1.2;
     text-wrap: balance;
   }

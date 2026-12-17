@@ -58,7 +58,7 @@ export type OpenTarget = {
 };
 
 /** The site's own query keys: `?privacy` is a page, not a link. */
-const SITE_KEYS = new Set(["privacy", "tos", "terms", "changelog", "download", "embed", "mac", "windows", "redirect"]);
+const SITE_KEYS = new Set(["privacy", "tos", "terms", "changelog", "download", "mac", "windows", "redirect"]);
 const WEB = /^(?:https?:\/\/)?(?:open|play)\.spotify\.com\/(?:intl-[a-z-]+\/)?(track|album|playlist|artist)\/([A-Za-z0-9]{22})(?:[/?#].*)?$/i;
 const SHORT = /^(?:https?:\/\/)?(spotify(?:\.app)?\.link\/[A-Za-z0-9]+)(?:[?#].*)?$/i;
 

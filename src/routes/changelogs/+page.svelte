@@ -1,5 +1,7 @@
 <script lang="ts">
   import ChangelogPage from "#lib/deck/ChangelogPage.svelte";
+
+  let { data } = $props();
 </script>
 
-<ChangelogPage />
+<ChangelogPage list={data.list} />

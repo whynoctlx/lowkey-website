@@ -1,45 +1,26 @@
 <script lang="ts">
-  import { onMount } from "svelte";
-  import { fetchChangelogs, RELEASES, type Changelog } from "#lib/site.ts";
+  import { RELEASES, type Changelog } from "#lib/site.ts";
   import DocShell from "./DocShell.svelte";
 
   let {
+    list,
     version = null,
-    onSelect,
-    onHome,
-    onNav,
   }: {
+    /** Every release's notes, newest first (loaded on the server); null when GitHub couldn't be reached. */
+    list: Changelog[] | null;
     /** Version string (supports "0.5", "v0.5", "0.5.md"); null shows all changelogs. */
     version?: string | null;
-    onSelect?: (ver: string | null) => void;
-    onHome?: () => void;
-    onNav?: (to: "privacy" | "terms") => void;
   } = $props();
 
   const normalize = (v: string | null | undefined) =>
     v ? v.trim().replace(/\.md$/i, "").replace(/^v/i, "") : null;
 
-  let list = $state<Changelog[] | null | undefined>(undefined);
   const target = $derived(normalize(version));
   const at = $derived(
     target && list ? list.findIndex((l) => normalize(l.version) === target) : -1,
   );
   const current = $derived(at >= 0 && list ? list[at] : null);
 
-  function goVersion(v: string | null) {
-    if (onSelect) {
-      onSelect(v);
-      return;
-    }
-    const url = v ? `/?changelog=${encodeURIComponent(v)}.md` : "/?changelog";
-    location.href = url;
-  }
-
-  onMount(() => {
-    fetchChangelogs()
-      .then((res) => (list = res))
-      .catch(() => (list = null));
-  });
 </script>
 
 <svelte:head>
@@ -51,16 +32,13 @@
 {/snippet}
 
 {#snippet go(l: Changelog, cls: string, body: import("svelte").Snippet)}
-  <a class={cls} href="/?changelog={encodeURIComponent(l.version)}.md" onclick={(e) => (e.preventDefault(), goVersion(l.version))}>{@render body()}</a>
+  <a class={cls} href="/changelogs/{encodeURIComponent(l.version)}">{@render body()}</a>
 {/snippet}
 
-<DocShell active="changelog" {onHome} onNav={(to) => (to === "changelog" ? goVersion(null) : onNav?.(to))}>
+<DocShell active="changelog">
   {#if target}
-    <button type="button" class="kicker" onclick={() => goVersion(null)}>← All changelogs</button>
-    {#if list === undefined}
-      <h1>Lowkey {target}</h1>
-      <p class="state">Loading…</p>
-    {:else if list === null}
+    <a class="kicker" href="/changelogs">← All changelogs</a>
+    {#if list === null}
       <h1>Lowkey {target}</h1>
       {@render fail()}
     {:else if !current}
@@ -68,6 +46,7 @@
       <p class="state">There is no changelog for version {target}.</p>
     {:else}
       <header>
+        <p class="eyebrow">Lowkey {current.version}</p>
         <h1>{current.title ?? `Lowkey ${current.version}`}</h1>
         <div class="meta">
           <span>Version {current.version}</span>
@@ -92,45 +71,28 @@
 
         <div>
           {#if current.html}
-            <article class="prose">{@html current.html}</article>
+            <article class="prose panel notes">{@html current.html}</article>
           {:else}
             <p class="state">Couldn’t load notes for this version.</p>
           {/if}
 
-          {#if list[at - 1] || list[at + 1]}
-            <nav class="pager" aria-label="More changelogs">
-              {#if list[at - 1]}
-                {@const newer = list[at - 1]}
-                {#snippet nb()}<small>← Newer</small><span>{newer.title ?? `Lowkey ${newer.version}`}</span>{/snippet}
-                {@render go(newer, "page", nb)}
-              {:else}
-                <span></span>
-              {/if}
-              {#if list[at + 1]}
-                {@const older = list[at + 1]}
-                {#snippet ob()}<small>Older →</small><span>{older.title ?? `Lowkey ${older.version}`}</span>{/snippet}
-                {@render go(older, "page older", ob)}
-              {/if}
-            </nav>
-          {/if}
         </div>
       </div>
     {/if}
   {:else}
     <header>
+      <p class="eyebrow">What’s new</p>
       <h1>Changelogs</h1>
       <p class="lede">What changed in each version of Lowkey, newest first.</p>
       <div class="meta"><a href={RELEASES} target="_blank" rel="noopener">GitHub Releases ↗</a></div>
     </header>
 
-    {#if list === undefined}
-      <p class="state">Loading…</p>
-    {:else if list === null}
+    {#if list === null}
       {@render fail()}
     {:else if list.length === 0}
       <p class="state">No changelogs published yet.</p>
     {:else}
-      <ol class="list">
+      <ol class="list panel">
         {#each list as l, i (l.name)}
           <li>
             {#snippet card()}
@@ -171,40 +133,33 @@
 
   /* The list: one whole-card link per release. */
   .list {
-    display: grid;
-    gap: 12px;
-    margin: clamp(48px, 7vh, 80px) 0 0;
+    max-width: 1080px;
+    margin: clamp(48px, 7vh, 80px) auto 0;
     padding: 0;
     list-style: none;
+  }
+  .list li + li {
+    border-top: 1px solid var(--border);
   }
   .card {
     display: grid;
     grid-template-columns: 120px minmax(0, 1fr) auto;
     align-items: start;
     gap: clamp(16px, 3vw, 40px);
-    padding: clamp(22px, 3vw, 32px) clamp(20px, 3vw, 36px);
-    border-radius: var(--radius-card);
-    background: var(--surface);
+    padding: clamp(24px, 3vw, 36px) clamp(24px, 4vw, 48px);
     color: var(--fg);
-    transition:
-      background 0.2s ease,
-      transform 0.3s var(--ease),
-      box-shadow 0.3s var(--ease);
+    transition: background 0.2s ease;
   }
   .card:hover {
-    background: var(--surface-hover);
-    box-shadow: var(--card-shadow-sm);
-    transform: translateY(-1px);
+    background: #fff;
   }
   .card:focus-visible {
     outline: 2px solid var(--accent);
-    outline-offset: 3px;
+    outline-offset: -2px;
   }
+  /* The latest release on a faint violet light, like Lowkey's side of the home page's pictures. */
   .card.latest {
-    background: color-mix(in srgb, var(--accent) 7%, var(--surface));
-  }
-  .card.latest:hover {
-    background: color-mix(in srgb, var(--accent) 11%, var(--surface));
+    background: radial-gradient(ellipse 60% 120% at 0% 0%, rgb(124 77 255 / 0.09), transparent);
   }
   .ver {
     display: flex;
@@ -213,9 +168,9 @@
     gap: 8px;
   }
   .ver .num {
-    font-size: clamp(26px, 2.6vw, 34px);
-    font-weight: 700;
-    letter-spacing: -0.03em;
+    font-size: clamp(28px, 2.8vw, 38px);
+    font-weight: 800;
+    letter-spacing: -0.04em;
     line-height: 1;
     font-variant-numeric: tabular-nums;
   }
@@ -236,7 +191,7 @@
   }
   .title {
     font-size: clamp(19px, 1.7vw, 23px);
-    font-weight: 650;
+    font-weight: 800;
     letter-spacing: -0.02em;
     line-height: 1.25;
   }
@@ -256,7 +211,8 @@
   .tags span {
     padding: 3px 10px;
     border-radius: var(--radius-pill);
-    background: var(--hover);
+    background: #fff;
+    box-shadow: 0 0 0 1px var(--border);
     font-size: 12px;
     font-weight: 500;
     color: var(--fg-2);
@@ -298,9 +254,14 @@
     background: var(--hover);
   }
   .vers a.on {
-    color: var(--fg);
+    color: var(--accent);
     font-weight: 600;
-    background: var(--surface);
+    background: #fff;
+    box-shadow: 0 0 0 1px var(--border);
+  }
+  /* The notes on a white page of their own. */
+  .notes {
+    padding: clamp(28px, 4vw, 48px);
   }
   .gh {
     padding: 0 12px;
@@ -309,39 +270,6 @@
   }
   .gh:hover {
     color: var(--fg);
-  }
-
-  .pager {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    max-width: 68ch;
-    margin-top: 64px;
-  }
-  .page {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    padding: 18px 20px;
-    border-radius: var(--radius-inner);
-    background: var(--surface);
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--fg);
-    transition: background 0.2s ease;
-  }
-  .page:hover {
-    background: var(--surface-hover);
-  }
-  .page small {
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--fg-3);
-  }
-  .page.older {
-    grid-column: 2;
-    align-items: flex-end;
-    text-align: right;
   }
 
   @media (max-width: 880px) {

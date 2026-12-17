@@ -35,11 +35,11 @@ A new face for Spotify, not a new Spotify. Native (system font, native title bar
 ## Evidence on Hand
 
 - App source at ~/Projects/Lowkey (README is the product truth). Icon asset: ~/Projects/Lowkey/src-tauri/icons.
-- No real screenshots, testimonials, user counts or benchmarks. Do not invent any. Demo music (artists, albums, playlists) must be made up and labelled as such.
+- No real screenshots, testimonials, user counts or benchmarks. Do not invent any. Music shown in mocks (artists, albums, playlists) must be made up and labelled as such.
 
 ## Product Principles
 
-1. Show, don't claim: the app's qualities are demonstrated live on the page.
+1. Show, don't claim: the app's qualities are shown on the page, not just asserted.
 2. Calm over loud: quiet confidence, the opposite of a promo-filled app.
 3. Honest about requirements and limitations.
 4. Free and non-commercial, built to harm Spotify as little as possible.
